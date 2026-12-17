@@ -359,7 +359,7 @@ RAMADAN_HOME = """
         <li>The Rizq Code, with its three tools</li>
         <li>The Riba Exit Brief, audio and action sheet</li>
         <li>The Ramadan Money Planner, to print or fill in</li>
-        <li>Your first month of The Rizq Circle, free</li>
+        <li>Your first month of The Rizq Circle, free, from 22 March</li>
       </ul>
       <div class="buy">
         <div class="price">$49</div>
@@ -1407,18 +1407,18 @@ write("ledger/index.html", lg)
 
 # ───────────────────────── THE RIZQ CIRCLE ─────────────────────────
 CIRCLE_MONTHS = [
+    ("Month 1", "The freeze", "Stop new riba coming in, and put every debt in the order you will clear it."),
+    ("Month 2", "A job for every rand, dollar or pound", "Give each part of your income a purpose before payday."),
+    ("Month 3", "The cushion", "Build one month of essentials, so the next surprise is not a crisis."),
+    ("Month 4", "Your wasiyyah", "Start your Islamic will, with the Wasiyyah Brief."),
+    ("Month 5", "A second door", "Choose one halal income pathway and take the first step."),
+    ("Month 6", "Before you invest", "Learn what to check before you put money anywhere, with the Halal Investing Brief."),
+    ("Month 7", "Children and money", "Teach giving, saving and contentment at home, with the Raising Children Brief."),
+    ("Month 8", "The money talk", "Talk about money with your spouse without a fight, with the Marriage Money Brief."),
+    ("Month 9", "Giving with a plan", "Decide your giving before others decide it for you."),
+    ("Month 10", "The year in review", "Look back at what grew and what lasted."),
+    ("Month 11", "Goals with names", "Hajj, a home, education: give each one a number and a date."),
     ("Ramadan", "Purify and plan", "Work out your zakat, plan your sadaqah, and enter the month with your money in order."),
-    ("Shawwal", "The freeze", "Stop new riba coming in, and put every debt in the order you will clear it."),
-    ("Month 3", "A job for every rand, dollar or pound", "Give each part of your income a purpose before payday."),
-    ("Month 4", "The cushion", "Build one month of essentials, so the next surprise is not a crisis."),
-    ("Month 5", "Your wasiyyah", "Start your Islamic will, with the Wasiyyah Brief."),
-    ("Month 6", "A second door", "Choose one halal income pathway and take the first step."),
-    ("Month 7", "Before you invest", "Learn what to check before you put money anywhere, with the Halal Investing Brief."),
-    ("Month 8", "Children and money", "Teach giving, saving and contentment at home, with the Raising Children Brief."),
-    ("Month 9", "The money talk", "Talk about money with your spouse without a fight, with the Marriage Money Brief."),
-    ("Month 10", "Giving with a plan", "Decide your giving before others decide it for you."),
-    ("Month 11", "The year in review", "Look back at what grew and what lasted."),
-    ("Month 12", "Goals with names", "Hajj, a home, education: give each one a number and a date."),
 ]
 circle_css = """
 .hero { padding: 54px 0 70px; overflow: hidden; }
@@ -1573,7 +1573,7 @@ ci += """
 <section class="white" id="join">
   <div class="wrap">
     <h2>Join the waiting list.</h2>
-    <p class="lede">The Circle opens soon. People on the list hear first, and get the first week to join.</p>
+    <p class="lede">The Circle opens on Monday 22 March, after Eid, insha\'Allah. People on the list hear first, and get the first week to join.</p>
     <div class="join">
       <form data-ok="#joinOk" action="https://formspree.io/f/xnjyanyb" method="POST">
         <input type="hidden" name="source" value="Rizq Circle waiting list">
@@ -1722,7 +1722,7 @@ INSIDE = [
     ("#1D3FCB", "#FFFFFF", "Framework", "رزق", "The Rizq Code", "The complete halal wealth framework: 60 pages, with the Audit Checklist, the Pathway Workbook and the 30-Day Action Plan.", True),
     ("#C92F3A", "#FFFFFF", "Brief 01", "ربا", "Riba Exit", "The Riba Exit Brief: about 18 minutes of audio with a clear order of steps for leaving interest-bearing debt, and its action sheet.", False),
     ("#EDE3D1", "#0E1630", "Planner", "زاد", "Ramadan Money Planner", "Thirty days on one page each: your zakat questions, a sadaqah plan for the last ten nights, iftar spending and an Eid budget.", False),
-    ("#0A5640", "#FFFFFF", "1 month", "حلقة", "The Rizq Circle", "Your first month of the membership, free. Month 1 is the Ramadan plan. Stay for $9 a month, or stop. Your choice.", True),
+    ("#0A5640", "#FFFFFF", "1 month", "حلقة", "The Rizq Circle", "Your first month of the membership, free, when it opens after Eid on 22 March. Month 1 is the freeze. Stay for $9 a month, or stop. Your choice.", True),
 ]
 inside_html = "".join('<div><div class="sleeve" style="--c:%s;--t:%s" aria-hidden="true"><span class="no">%s</span><span class="ar" lang="ar"%s>%s</span><span class="ti">%s</span></div><h3>%s</h3><p>%s</p></div>' % (c, t, no, ' style="color:#FFD84D"' if y else '', ar, ti, ti if ti != "Riba Exit" else "The Riba Exit Brief", d) for c, t, no, ar, ti, d, y in INSIDE)
 
@@ -1779,7 +1779,7 @@ rp += """
     <h2>The Ramadan Money Pack.</h2>
     <div class="pack-buy">
       <div class="amt">$49</div>
-      <p style="color:var(--slate);margin:10px 0 18px">The Rizq Code, the Riba Exit Brief, the Ramadan Money Planner and a free first month of The Rizq Circle. The Rizq Code alone is $39.</p>
+      <p style="color:var(--slate);margin:10px 0 18px">The Rizq Code, the Riba Exit Brief, the Ramadan Money Planner and a free first month of The Rizq Circle, from 22 March. The Rizq Code alone is $39.</p>
       <a class="btn btn-act btn-block js-buy" href="#join">Get the pack</a>
       <p class="small" style="margin-top:12px;color:var(--slate)">Paid securely through PayPal. 30-day money-back guarantee. Available until Eid al-Fitr.</p>
     </div>
