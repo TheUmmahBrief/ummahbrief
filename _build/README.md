@@ -51,6 +51,7 @@ Running `gen.py` overwrites the generated pages, so any quick edit made by hand 
 | The label a signup arrives with | Any page | The hidden `source` field inside the form |
 | The tick box under the guide and Riba Check forms | `gen.py` | `TICK_OFFER` near the top. A tick arrives as `notify` |
 | The free audio sample on /guide/thanks/ | `gen.py` | Paste the clip's address into `SAMPLE_URL` near the top. The card stays hidden while it is empty |
+| Bring back the Library or the sponsor page (paused until December 2027) | `gen.py` | `LIBRARY_ON` or `SPONSOR_ON` near the top |
 | What the guide's last page leads with | `guide_pdf.py` | `LEAD_OFFER`: "brief", or "ramadan" from 25 January to Eid |
 
 ## Design system
@@ -63,6 +64,7 @@ Running `gen.py` overwrites the generated pages, so any quick edit made by hand 
 | Action orange (buttons only) | `#F26B21` |
 | Highlighter | `#FFE066` |
 | Brief colours | Red `#C92F3A`, Yellow `#F2B632`, Teal `#17837C`, Plum `#5B2A6E`, Pink `#D9577B`, Blue `#2F7FD1` |
+| More Brief colours | Anger `#0F4C5C`, Worry `#8CCBE6`, Family Ties `#5F6F1E`, Grief `#3B3F73`, Parents `#8A3B4A`, Tongue `#C9CED8` |
 | Headline font | Bricolage Grotesque, in `/fonts/` |
 | Reading font | Newsreader, in `/fonts/` |
 | Logo | `/brand/logo.png` and `/brand/logo-96.png` |

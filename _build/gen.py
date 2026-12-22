@@ -12,14 +12,24 @@ TICK_OFFER = "the Riba Exit Brief"
 # (for example "../../audio/riba-exit-sample.mp3"). The card appears only when this is set.
 SAMPLE_URL = ""
 
+# The shelf, in the order the Briefs come out. Money is one part of it, not all of it.
 BRIEFS = [
     ("01", "The Riba Exit Brief", "A clear order of steps for leaving interest-bearing debt.", "#C92F3A", "#FFFFFF", "ربا"),
-    ("02", "The Zakat Brief", "Work out your zakat correctly in one sitting.", "#F2B632", "#0E1630", "زكاة"),
-    ("03", "The Halal Investing Brief", "Know what to check before you put money anywhere.", "#17837C", "#FFFFFF", "حلال"),
+    ("02", "The Anger Brief", "What to do in the moment before you say the thing you regret.", "#0F4C5C", "#FFFFFF", "حلم"),
+    ("03", "The Raising Children Brief", "Teach contentment, giving and good character at home.", "#2F7FD1", "#FFFFFF", "تربية"),
     ("04", "The Wasiyyah Brief", "Get your Islamic will started this week.", "#5B2A6E", "#FFFFFF", "وصية"),
-    ("05", "The Marriage Money Brief", "Talk about money with your spouse without a fight.", "#D9577B", "#FFFFFF", "زواج"),
-    ("06", "The Raising Children Brief", "Teach children money, giving and contentment.", "#2F7FD1", "#FFFFFF", "تربية"),
+    ("05", "The Worry Brief", "Steady steps for when you cannot stop worrying about provision.", "#8CCBE6", "#0E1630", "توكل"),
+    ("06", "The Family Ties Brief", "Take the first step back to a relative you no longer speak to.", "#5F6F1E", "#FFFFFF", "صلة"),
+    ("07", "The Marriage Money Brief", "Talk about money with your spouse without a fight.", "#D9577B", "#FFFFFF", "زواج"),
+    ("08", "The Grief Brief", "What helps in the first weeks after losing someone you love.", "#3B3F73", "#FFFFFF", "صبر"),
+    ("09", "The Parents Brief", "Care for ageing parents with kindness, and without losing yourself.", "#8A3B4A", "#FFFFFF", "بر"),
+    ("10", "The Tongue Brief", "Seven days of leaving gossip and slander behind.", "#C9CED8", "#0E1630", "لسان"),
+    ("11", "The Zakat Brief", "Work out your zakat correctly in one sitting.", "#F2B632", "#0E1630", "زكاة"),
+    ("12", "The Halal Investing Brief", "Know what to check before you put money anywhere.", "#17837C", "#FFFFFF", "حلال"),
 ]
+# Paused until December 2027. Set to True to bring the pages, the menu links and the terms back.
+LIBRARY_ON = False
+SPONSOR_ON = False
 
 
 def base_css(root):
@@ -177,12 +187,14 @@ def footer(root):
   <div class="foot">
     <a class="wordmark" href="%(home)s"><img class="mark" src="%(r)sbrand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a><a href="%(r)slibrary/">The Library</a><a href="%(r)spartners/">Become a partner</a><a href="%(r)ssponsor/">Sponsor the newsletter</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
+      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
     </div>
   </div>
-  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice and it is not a fatwa.</p></div>
+  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
 </div></footer>
-""" % {"r": root, "home": root or "./"}
+""" % {"r": root, "home": root or "./",
+       "lib": '<a href="%slibrary/">The Library</a>' % root if LIBRARY_ON else "",
+       "spon": '<a href="%ssponsor/">Sponsor the newsletter</a>' % root if SPONSOR_ON else ""}
 
 
 FORM_JS = """
@@ -371,8 +383,8 @@ RAMADAN_HOME = """
 </section>
 """
 
-home = head("", "The Ummah Brief | Halal wealth, family and unity for the Muslim household",
-            "You earn halal. So why is nothing left at the end of the month? Get the free guide, and see the Briefs: short audio guides for Muslim households.",
+home = head("", "The Ummah Brief | Practical help for wealth, family and faith at home",
+            "Short audio guides for the parts of deen that are hard at home: leaving riba, holding your anger, writing your will, mending family ties. Start with a free guide.",
             "https://ummahbrief.com/", home_css)
 home += """
 <!--
@@ -386,13 +398,13 @@ home += nav("", '<a class="btn btn-act btn-sm js-guide" href="guide/">Free guide
 home += """
 <header class="hero navy" id="top">
   <div class="wrap">
-    <h1><span>You earn halal.</span> So why is nothing left at the end of the month?</h1>
-    <p class="lede">It is rarely about how much you earn. The free guide shows the five places a halal income disappears, and how to find yours in 15 minutes.</p>
+    <h1><span>You know it matters.</span> Nobody showed you how.</h1>
+    <p class="lede">How to leave riba. How to hold your anger with your children. How to start your will, or call the brother you stopped speaking to. We take one hard thing at a time and give you the steps.</p>
     <div class="hero-actions">
       <a class="btn btn-act js-guide" href="guide/">Get the free guide</a>
       <a class="link" href="#briefs">Or see the Briefs</a>
     </div>
-    <p class="small">Free, no card needed. The Ummah Brief covers wealth, family, knowledge and unity, rooted in Quran and Sunnah.</p>
+    <p class="small">Free, no card needed. The guide starts with money, because that is where many homes feel it first. Rooted in Quran and Sunnah.</p>
   </div>
 </header>
 
@@ -404,7 +416,7 @@ home += """
     <div class="briefs-intro">
       <div>
         <h2>One problem. One short audio. One evening of action.</h2>
-        <p class="lede">A Brief is an audio guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Each one costs $9.</p>
+        <p class="lede">A Brief is an audio guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Some are about money. Most are about the home and the heart. Each one costs $9, and a new one follows most months from April, insha'Allah.</p>
       </div>
       <div class="first-out" id="waitlist">
         <h3 id="wlTitle">First out: The Riba Exit Brief</h3>
@@ -430,7 +442,7 @@ home += """
 
 <section class="white">
   <div class="wrap">
-    <h2>The month, as it actually goes.</h2>
+    <h2>Start with the month, as it actually goes.</h2>
     <dl class="ledger">
       <div><dt>Day 1</dt><dd>The salary arrives.</dd></div>
       <div><dt>Day 21</dt><dd><mark class="hl">It is gone.</mark></dd></div>
@@ -447,7 +459,8 @@ home += """
     <p class="lede">The Ummah Brief was built for the whole Muslim, not just the wallet.</p>
     <ul class="cover-list">
       <li><b>Wealth</b><span>Halal provision, income, and a way out of riba.</span><a class="link" href="rizq-code/">The Rizq Code</a></li>
-      <li><b>Family</b><span>Households with purpose, and children raised with values.</span><a class="link" href="#briefs">The Briefs</a></li>
+      <li><b>Home</b><span>Marriage, children, parents, and the relatives you miss.</span><a class="link" href="#briefs">The Briefs</a></li>
+      <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The Briefs</a></li>
       <li><b>Knowledge</b><span>One short email every Friday. Always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
     </ul>
@@ -460,10 +473,10 @@ home += """
     <a class="sleeve circ-sleeve" style="--c:#0A5640;--t:#FFFFFF" href="circle/" aria-label="The Rizq Circle"><span class="no">Membership <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true" style="color:#FFD84D">حلقة</span><span class="ti">The Rizq Circle</span></a>
     <div>
       <h2>The Rizq Circle</h2>
-      <p class="lede">For the price of one Brief, every Brief. A money plan every month, an answer to your questions every month, and a circle of Muslim households working through it with you.</p>
+      <p class="lede">For the price of one Brief, every Brief. A new one most months, a four-week plan to put it into practice, and answers to your questions. Rizq is more than money: it is your children, your peace and your time too.</p>
       <ul>
         <li>Every Brief, and each new one as it comes out</li>
-        <li>One focus, one checklist and one short audio every month</li>
+        <li>One focus and one four-week checklist every month</li>
         <li>One membership covers your whole household</li>
       </ul>
       <div class="buy">
@@ -555,6 +568,8 @@ document.querySelectorAll('.js-pick').forEach(function (a) {
 </body>
 </html>
 """ % (sticky_js("#newsletter"), FORM_JS)
+home = home.replace("%(sleeves)s", sleeves)  # the season block splits the template, so fill the shelf here
+assert "%(" not in home and "%%" not in home
 write("index.html", home)
 
 # ───────────────────────── MEDIATION ─────────────────────────
@@ -856,7 +871,7 @@ privacy = """
 <li>To reply to your mediation request or message.</li>
 <li>To tell you about our own products. Every email has an unsubscribe link.</li>
 </ul>
-<p>We do not sell your information, and we do not share it with other organisations for their marketing. Newsletter sponsors never receive your details.</p>
+<p>We do not sell your information, and we do not share it with other organisations for their marketing.</p>
 <h2>Mediation requests</h2>
 <p>What you share in a mediation request is treated as confidential. It is read only for the purpose of responding to you, it is never used for marketing, and it is never published.</p>
 <h2>Services we use</h2>
@@ -881,16 +896,12 @@ terms = """
 <p>The Rizq Circle is a subscription, billed through PayPal every month or every year until you cancel. You can cancel at any time from your PayPal account or by emailing us, and you keep access until the end of the period you have paid for. If the Circle is not for you, email us within 14 days of your first payment and we will refund it in full. Later payments are not refunded, but you can cancel before the next one. Briefs are available to members for as long as they stay members. The Rizq Code included with a yearly membership is yours to keep.</p>
 <h2>The Ramadan Money Pack</h2>
 <p>The Ramadan Money Pack is a one-off purchase that bundles products we also sell separately. It includes The Rizq Code, so it carries The Rizq Code's 30-day money-back guarantee. The free first month of The Rizq Circle that comes with it is optional: you choose whether to start it, and if you do, the Circle's own terms apply from the second month.</p>
-<h2>Books sold on Amazon</h2>
-<p>Printed and Kindle books from The Ummah Brief Library are sold by Amazon, so Amazon's own terms, delivery and returns apply to them.</p>
 <h2>Partners (affiliates)</h2>
 <p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
 <h2>Education, not advice</h2>
-<p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. We make no promise about the income or results you will achieve.</p>
+<p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. Our Briefs on anger, worry, grief and family are not therapy or medical care. If you are struggling to cope, or you or anyone at home is unsafe, contact a doctor, a counsellor or your local emergency services. We make no promise about the income or results you will achieve.</p>
 <h2>Your licence</h2>
 <p>When you buy a product, it is for your own personal use. Please do not resell it, publish it or share your download with others. If someone you know would benefit, send them to the site.</p>
-<h2>Sponsored content</h2>
-<p>The Friday email may carry a clearly labelled sponsor. Sponsors never pay for our opinion, never see our readers' details, and are chosen against published standards (see ummahbrief.com/sponsor). A sponsor's offer is theirs, not ours, so check it as you would any other.</p>
 <h2>Mediation</h2>
 <p>Our mediation service is free and voluntary. It is not legal advice and does not replace a court, a lawyer or the authorities. If anyone is at risk of harm, contact your local emergency services.</p>
 <h2>Liability</h2>
@@ -1407,18 +1418,18 @@ write("ledger/index.html", lg)
 
 # ───────────────────────── THE RIZQ CIRCLE ─────────────────────────
 CIRCLE_MONTHS = [
-    ("Month 1", "The freeze", "Stop new riba coming in, and put every debt in the order you will clear it."),
-    ("Month 2", "A job for every rand, dollar or pound", "Give each part of your income a purpose before payday."),
-    ("Month 3", "The cushion", "Build one month of essentials, so the next surprise is not a crisis."),
+    ("Month 1", "The freeze", "Stop new riba coming in, and put every debt in order, with the Riba Exit Brief."),
+    ("Month 2", "The pause", "Learn to stop before the words come out, with the Anger Brief."),
+    ("Month 3", "What they copy", "Build contentment, giving and good character at home, with the Raising Children Brief."),
     ("Month 4", "Your wasiyyah", "Start your Islamic will, with the Wasiyyah Brief."),
-    ("Month 5", "A second door", "Choose one halal income pathway and take the first step."),
-    ("Month 6", "Before you invest", "Learn what to check before you put money anywhere, with the Halal Investing Brief."),
-    ("Month 7", "Children and money", "Teach giving, saving and contentment at home, with the Raising Children Brief."),
-    ("Month 8", "The money talk", "Talk about money with your spouse without a fight, with the Marriage Money Brief."),
-    ("Month 9", "Giving with a plan", "Decide your giving before others decide it for you."),
-    ("Month 10", "The year in review", "Look back at what grew and what lasted."),
-    ("Month 11", "Goals with names", "Hajj, a home, education: give each one a number and a date."),
-    ("Ramadan", "Purify and plan", "Work out your zakat, plan your sadaqah, and enter the month with your money in order."),
+    ("Month 5", "Tie your camel", "Do what is yours to do and let go of the rest, with the Worry Brief."),
+    ("Month 6", "The first call", "Take one step back to a relative, with the Family Ties Brief."),
+    ("Month 7", "The money talk", "Talk about money with your spouse without a fight, with the Marriage Money Brief."),
+    ("Month 8", "Carrying loss", "Find steady ground after losing someone, with the Grief Brief."),
+    ("Month 9", "Their turn", "Care for your parents with kindness, with the Parents Brief."),
+    ("Month 10", "Guard the tongue", "Seven days without gossip, then three weeks of keeping it, with the Tongue Brief."),
+    ("Month 11", "Purify and plan", "Work out your zakat before Ramadan, with the Zakat Brief."),
+    ("Ramadan", "Rest and worship", "No new tasks. A light plan for the month, so you can give it to Allah."),
 ]
 circle_css = """
 .hero { padding: 54px 0 70px; overflow: hidden; }
@@ -1478,8 +1489,8 @@ circle_css = """
 footer { padding-bottom: 46px; }
 """
 months_html = "".join('<div><div class="m">%s</div><h3>%s</h3><p>%s</p></div>' % m for m in CIRCLE_MONTHS)
-ci = head("../", "The Rizq Circle: every Brief, a money plan every month | The Ummah Brief",
-          "For the price of one Brief, every Brief. A money plan every month, answers to your questions, and one membership for your whole household. $9 a month.",
+ci = head("../", "The Rizq Circle: every Brief, and a plan to live it | The Ummah Brief",
+          "For the price of one Brief, every Brief. A four-week plan each month, answers to your questions, and one membership for your whole household. $9 a month.",
           "https://ummahbrief.com/circle/", circle_css)
 ci += """
 <!-- EDIT POINTS: when the Circle opens, paste the two Systeme checkout links below.
@@ -1492,7 +1503,7 @@ ci += """
     <div>
       <p class="kick">Membership from The Ummah Brief</p>
       <h1>The Rizq Circle.</h1>
-      <p class="lede">For the price of one Brief, every Brief. A money plan every month, an answer to your questions every month, and a circle of Muslim households working through it with you.</p>
+      <p class="lede">For the price of one Brief, every Brief. A new one most months, a four-week plan to put it into practice, and answers to your questions. Rizq is more than money: it is your children, your peace and your time too.</p>
       <a class="btn btn-act js-join" href="#join">Join the waiting list</a>
       <p class="small" style="margin-top:14px">$9 a month, or $79 a year with The Rizq Code included. Cancel anytime.</p>
     </div>
@@ -1506,7 +1517,7 @@ ci += """
     <p class="lede">A Brief solves one problem, once. The Circle keeps solving them, month after month.</p>
     <div class="compare">
       <div><h3>One Brief</h3><div class="amt">$9 once</div><ul><li>One audio Brief and its action sheet</li><li class="no">Every other Brief</li><li class="no">A plan every month</li><li class="no">Your questions answered</li><li class="no">Your whole household</li></ul></div>
-      <div class="best"><h3>The Rizq Circle</h3><div class="amt">$9 a month</div><ul><li>Every Brief, and each new one</li><li>A money plan every month</li><li>Your questions answered every month</li><li>The member tools</li><li>Your whole household</li></ul></div>
+      <div class="best"><h3>The Rizq Circle</h3><div class="amt">$9 a month</div><ul><li>Every Brief, and each new one</li><li>A four-week plan every month</li><li>Your questions answered every month</li><li>The member tools</li><li>Your whole household</li></ul></div>
     </div>
   </div>
 </section>
@@ -1516,10 +1527,10 @@ ci += """
     <h2>What members get.</h2>
     <ul class="gets">
       <li><b>Every Brief</b><span>The full library of audio Briefs, each with its action sheet and transcript, and every new Brief the day it comes out.</span></li>
-      <li><b>The monthly plan</b><span>On the first of each month: one focus, a short audio of about ten minutes, and a four-week checklist. Small enough to finish, big enough to matter.</span></li>
-      <li><b>The monthly Ask</b><span>Send us your money questions. Once a month we answer the most common ones in an audio for members. Faith questions are checked with a scholar first.</span></li>
+      <li><b>The monthly plan</b><span>One focus, taken from a Brief, with a four-week checklist. Small enough to finish, big enough to matter.</span></li>
+      <li><b>The monthly Ask</b><span>Send us your questions. Once a month we answer the most common ones in writing, for members. Faith questions are checked with a scholar first.</span></li>
       <li><b>Member tools</b><span>The riba exit tracker, the zakat worksheet and the household budget sheet, ready to fill in.</span></li>
-      <li><b>One household, one price</b><span>Your spouse joins on the same membership. Money changes when the whole house is on the same plan.</span></li>
+      <li><b>One household, one price</b><span>Your spouse joins on the same membership. A home changes when everyone in it is on the same plan.</span></li>
     </ul>
   </div>
 </section>
@@ -1527,7 +1538,7 @@ ci += """
 <section>
   <div class="wrap">
     <h2>A year in the Circle.</h2>
-    <p class="lede">Twelve months, twelve focuses. Each one builds on the last, and new Briefs arrive alongside them.</p>
+    <p class="lede">Twelve months, twelve focuses, across money, home and heart.</p>
     <div class="year">""" + months_html + """</div>
     <p class="small" style="margin-top:16px">Planned focuses. The order may change as new Briefs are released.</p>
   </div>
@@ -1537,10 +1548,10 @@ ci += """
   <div class="wrap">
     <h2>How a month works.</h2>
     <ol class="flow">
-      <li><div><b>The first of the month</b><span>The month's focus arrives: a short audio and a four-week checklist.</span></div></li>
+      <li><div><b>The first of the month</b><span>The month's focus arrives: a Brief to listen to and a four-week checklist.</span></div></li>
       <li><div><b>Weeks one to three</b><span>One small task a week. Most take less than half an hour.</span></div></li>
       <li><div><b>Week four</b><span>A check-in, and your chance to send questions for the Ask.</span></div></li>
-      <li><div><b>The Ask</b><span>Answers to members' most common questions, in one audio.</span></div></li>
+      <li><div><b>The Ask</b><span>Answers to members' most common questions, in one email.</span></div></li>
     </ol>
   </div>
 </section>
@@ -1562,10 +1573,10 @@ ci += """
     <div class="faq">
       <details><summary>Can I cancel?</summary><p>Yes, at any time, from your PayPal account or by emailing salaam@ummahbrief.com. You keep access until the end of the period you paid for.</p></details>
       <details><summary>What happens to the Briefs if I leave?</summary><p>Briefs are part of the membership, so access ends when it ends. If you joined yearly, The Rizq Code is yours to keep.</p></details>
-      <details><summary>Is this financial advice?</summary><p>No. Everything in the Circle is general education for Muslim households. It is not personal financial advice and it is not a fatwa. For your own situation, speak to a qualified adviser and a scholar you trust.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. Everything in the Circle is general education for Muslim households. It is not personal financial advice, not therapy and not a fatwa. For your own situation, speak to a qualified professional and a scholar you trust.</p></details>
       <details><summary>Who answers the questions?</summary><p>The Ummah Brief team. Questions about rulings are checked with a scholar before we answer, and we never give a personal ruling.</p></details>
       <details><summary>Is it private?</summary><p>Yes. Your questions are answered without your name, and we never share your details with anyone.</p></details>
-      <details><summary>I am not in debt. Is it for me?</summary><p>Yes. Debt is two months of the year. The rest is zakat, a cushion, your will, a second income, children, marriage and giving.</p></details>
+      <details><summary>I am not in debt. Is it for me?</summary><p>Yes. Debt is one month of the year. The rest is anger, children, your will, worry, family ties, marriage, grief, parents, the tongue and zakat.</p></details>
     </div>
   </div>
 </section>
@@ -1581,7 +1592,7 @@ ci += """
         <label for="j-email">Your email address</label>
         <input id="j-email" type="email" name="email" autocomplete="email" required>
         <label for="j-help">What would help you most this year?</label>
-        <select id="j-help" name="most_help" required><option value="">Choose one</option><option>Getting out of riba debt</option><option>Getting zakat right</option><option>A budget that works</option><option>Starting my Islamic will</option><option>A second halal income</option><option>Money and family</option></select>
+        <select id="j-help" name="most_help" required><option value="">Choose one</option><option>Getting out of riba debt</option><option>Getting zakat right</option><option>Starting my Islamic will</option><option>Anger at home</option><option>Raising my children</option><option>Worry</option><option>Marriage</option><option>Grief</option><option>Mending family ties</option></select>
         <button type="submit" class="btn btn-act btn-block">Join the waiting list</button>
         <p class="small" style="margin-top:12px">One email when the Circle opens, plus the Friday email. Unsubscribe anytime. <a href="../privacy/">Privacy</a></p>
       </form>
@@ -1695,7 +1706,8 @@ spg += """
 """
 spg += footer("../")
 spg += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
-write("sponsor/index.html", spg)
+if SPONSOR_ON:
+    write("sponsor/index.html", spg)
 
 
 # ───────────────────────── THE RAMADAN MONEY PACK ─────────────────────────
@@ -1793,7 +1805,7 @@ rp += """
       <details><summary>I already have The Rizq Code or a Brief.</summary><p>Then you may not need the pack. Brief buyers can get The Rizq Code for $27 and their first Circle month free, from the email that came with the Brief.</p></details>
       <details><summary>Do I have to stay in the Circle?</summary><p>No. The first month is free and optional. If you start it and do not want to continue, cancel before the second month and you pay nothing more.</p></details>
       <details><summary>Will it tell me exactly how much zakat I owe?</summary><p>It walks you through the questions and the sums. Where scholars differ, such as on pensions, shares or the nisab, it tells you to ask a scholar you trust. It is general education, not a fatwa.</p></details>
-      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen. A printed edition is sold on Amazon through The Ummah Brief Library.</p></details>
+      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen.</p></details>
     </div>
   </div>
 </section>
@@ -1865,7 +1877,7 @@ pa += """
 <header class="hero navy" id="top">
   <div class="wrap">
     <h1>Become a partner.</h1>
-    <p class="lede">If your audience is Muslim and cares about getting money right, recommend what we make and earn from every sale. We give you the images, the captions and a free copy of everything, so you only recommend what you have seen.</p>
+    <p class="lede">If your audience is Muslim and wants to do better at home, with money, with family or with themselves, recommend what we make and earn from every sale. We give you the images, the captions and a free copy of everything, so you only recommend what you have seen.</p>
   </div>
 </header>
 
@@ -1873,7 +1885,7 @@ pa += """
   <div class="wrap">
     <h2>What you earn.</h2>
     <ul class="rates">
-      <li><div><b>A single Brief</b><span>Our $9 audio Briefs</span></div><em>90%</em></li>
+      <li><div><b>A single Brief</b><span>Our $9 audio Briefs. You keep almost all of it</span></div><em>90%</em></li>
       <li><div><b>The Ramadan Money Pack</b><span>$49, from 25 January to Eid al-Fitr</span></div><em>40%</em></li>
       <li><div><b>The Rizq Code</b><span>$39</span></div><em>50%</em></li>
       <li><div><b>The Rizq Circle</b><span>Of every payment, for as long as the member stays</span></div><em>30%</em></li>
@@ -1887,7 +1899,7 @@ pa += """
     <h2>Who this is for.</h2>
     <ul class="std">
       <li><span>Individual creators online: Instagram, TikTok, YouTube, podcasts and newsletters.</span></li>
-      <li><span>An audience that trusts you on money, family, productivity or deen. Size matters less than trust.</span></li>
+      <li><span>An audience that trusts you on marriage, parenting, wellbeing, money or deen. Size matters less than trust.</span></li>
       <li><span>People who will use the product first and recommend it honestly.</span></li>
     </ul>
     <h2 style="margin-top:44px">The rules.</h2>
@@ -1989,10 +2001,12 @@ lib += """
 """
 lib += footer("../")
 lib += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
-write("library/index.html", lib)
+if LIBRARY_ON:
+    write("library/index.html", lib)
 
 # A short address to print inside every book: ummahbrief.com/bonus
-write("bonus/index.html", """<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Your free bonus | The Ummah Brief</title>
+if LIBRARY_ON:
+    write("bonus/index.html", """<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Your free bonus | The Ummah Brief</title>
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/library/#bonus"><link rel="canonical" href="https://ummahbrief.com/library/#bonus"></head>
 <body><p><a href="/library/#bonus">Claim your free bonus</a></p></body></html>
 """)
