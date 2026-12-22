@@ -187,7 +187,7 @@ def footer(root):
   <div class="foot">
     <a class="wordmark" href="%(home)s"><img class="mark" src="%(r)sbrand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
+      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
     </div>
   </div>
   <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
@@ -461,7 +461,7 @@ home += """
       <li><b>Wealth</b><span>Halal provision, income, and a way out of riba.</span><a class="link" href="rizq-code/">The Rizq Code</a></li>
       <li><b>Home</b><span>Marriage, children, parents, and the relatives you miss.</span><a class="link" href="#briefs">The Briefs</a></li>
       <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The Briefs</a></li>
-      <li><b>Knowledge</b><span>One short email every Friday. Always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
+      <li><b>The ummah</b><span>What happened to Muslims around the world this week. Every Friday, always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
     </ul>
   </div>
@@ -518,8 +518,8 @@ home += """
 
 <section class="news" id="newsletter">
   <div class="wrap">
-    <h2>One short email, every Friday.</h2>
-    <p class="lede">Wealth, family and faith. No noise, no filler, and always free.</p>
+    <h2>The Muslim world, in five minutes. Every Friday.</h2>
+    <p class="lede">Four stories, one piece of good news, one voice from the ground and one thing you can do. Checked, calm and always free.</p>
     <form class="row-form" data-ok="#nlOk" action="https://formspree.io/f/xnjyanyb" method="POST">
       <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
       <input type="hidden" name="source" value="homepage newsletter">
@@ -863,6 +863,7 @@ privacy = """
 <li><strong>The Riba Check:</strong> the debt figures you type are worked out inside your own browser. They are never sent to us or stored. Only your email address is sent, if you choose to enter it.</li>
 <li><strong>A note on your device:</strong> when you sign up, your browser remembers one setting saying so, so the Riba Check does not ask for your email again. It holds no name, email or figures, and you can clear it by clearing your browser's site data.</li>
 <li><strong>The Ledger:</strong> the story you submit and your email address. Stories are only ever published with identifying details removed.</li>
+<li><strong>From the ground:</strong> your report, your email address and country, and the name you choose. We publish only the report, that name and the country, and only after you have seen the final words. We delete reports we do not use within six months.</li>
 <li><strong>Messages:</strong> whatever you send us by email.</li>
 </ul>
 <h2>How we use it</h2>
@@ -974,7 +975,7 @@ g += """
       <h1>Where did it go?</h1>
       <p class="lede">You earn halal, and by the end of the month nothing is left. This free guide shows the five places it disappears, and how to find yours in 15 minutes.</p>
       %(form1)s
-      <p class="small">Free. You will also get one short email every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
+      <p class="small">Free. You will also get our weekly email on the Muslim world every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
     </div>
     <img class="pdf" src="cover.png" alt="Cover of the guide: Where did it go?" width="437" height="620">
   </div>
@@ -1176,7 +1177,7 @@ rc += """
           <button class="btn btn-act" type="submit">Show my plan</button>
         <label class="tick"><input type="checkbox" name="notify" value='""" + TICK_OFFER + """'><span>Tell me when """ + TICK_OFFER + """ is out.</span></label>
         </form>
-        <p class="small" style="margin:12px 0 0">Free. You will also get one short email every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
+        <p class="small" style="margin:12px 0 0">Free. You will also get our weekly email on the Muslim world every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
       </div>
 
       <div class="plan" id="plan">
@@ -1388,7 +1389,7 @@ lg += """
     <ol class="how">
       <li><div><b>You send your situation</b><span>Rough numbers are fine. Nobody sees your name or your email.</span></div></li>
       <li><div><b>We choose one story a week</b><span>We remove anything that could identify you and round your numbers into bands.</span></div></li>
-      <li><div><b>We publish it with three steps</b><span>On Instagram and in the Friday email. You get the reply by email first.</span></div></li>
+      <li><div><b>We publish it with three steps</b><span>On Instagram. You get the reply by email first.</span></div></li>
     </ol>
   </div>
 </section>
@@ -1423,6 +1424,60 @@ lg += """
 lg += footer("../")
 lg += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
 write("ledger/index.html", lg)
+
+# ───────────────────────── FROM THE GROUND (reader reports for the Friday email) ─────────────────────────
+gr = head("../", "From the ground: tell us about Muslim life where you are | The Ummah Brief",
+          "Every Friday we share one short report from a Muslim somewhere in the world, in their own words. Tell us what life is like where you live.",
+          "https://ummahbrief.com/ground/", lg_css)
+gr += "\n<!-- Reports arrive in Formspree labelled 'From the ground'. Check every one before it is published. -->\n"
+gr += nav("../", '<a class="btn btn-act btn-sm" href="#send">Report</a>')
+gr += """
+<header class="hero navy" id="top">
+  <div class="wrap">
+    <h1>From the ground.</h1>
+    <p class="lede">The news says what happened. You can say what it is like. Every Friday we share one report from a Muslim somewhere in the world, in their own words.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How it works.</h2>
+    <ol class="how">
+      <li><div><b>You tell us about life where you are</b><span>Good news counts too. A few honest lines are enough, in any language.</span></div></li>
+      <li><div><b>We check it and write back</b><span>We may shorten it. You see the final words before anyone else does.</span></div></li>
+      <li><div><b>We share it on a Friday</b><span>With the name you choose and your country. Nothing else about you.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="white" id="send">
+  <div class="wrap">
+    <h2>Send your report.</h2>
+    <p class="lede">Your safety comes first. If writing to us could put you or anyone else in danger, please do not send it.</p>
+    <div class="form-card">
+      <form data-ok="#grOk" action="https://formspree.io/f/xnjyanyb" method="POST">
+        <input type="hidden" name="source" value="From the ground">
+        <div class="field"><label for="g-email">Your email address</label><p class="tip">So we can show you the final words. It is never published.</p><input id="g-email" type="email" name="email" autocomplete="email" required></div>
+        <div class="two">
+          <div class="field"><label for="g-name">The name we should use</label><p class="tip">A first name or a made-up one.</p><input id="g-name" type="text" name="publish_name" autocomplete="off" required></div>
+          <div class="field"><label for="g-country">Country</label><p class="tip">Leave out your town and street.</p><input id="g-country" type="text" name="country" autocomplete="country-name" required></div>
+        </div>
+        <div class="field"><label for="g-what">What is happening where you are?</label><textarea id="g-what" name="report" required></textarea></div>
+        <div class="field"><label for="g-seen">How do you know?</label><select id="g-seen" name="how_known" required><option value="">Choose</option><option>I live it or saw it myself</option><option>Family or friends told me</option><option>I read or heard about it</option></select></div>
+        <div class="field"><label for="g-wish">What do you wish other Muslims knew? (optional)</label><input id="g-wish" type="text" name="wish"></div>
+        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>You may share this in the Friday email and on Instagram, with only the name I chose and my country.</span></label>
+        <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 or older, and I have not included details that could identify or endanger anyone.</span></label>
+        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my report</button>
+        <p class="small" style="margin-top:14px">We cannot use every report, and we cannot arrange help or money. If you are in danger, contact local emergency services or an aid organisation near you. See our <a href="../privacy/">privacy notice</a>.</p>
+      </form>
+      <div class="ok" id="grOk" role="status">Your report has been received. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
+    </div>
+  </div>
+</section>
+"""
+gr += footer("../")
+gr += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
+write("ground/index.html", gr)
 
 # ───────────────────────── THE RIZQ CIRCLE ─────────────────────────
 CIRCLE_MONTHS = [
