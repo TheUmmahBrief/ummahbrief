@@ -51,7 +51,7 @@ Running `gen.py` overwrites the generated pages, so any quick edit made by hand 
 | The label a signup arrives with | Any page | The hidden `source` field inside the form |
 | The tick box under the guide and Riba Check forms | `gen.py` | `TICK_OFFER` near the top. A tick arrives as `notify` |
 | The free audio sample on /guide/thanks/ | `gen.py` | Paste the clip's address into `SAMPLE_URL` near the top. The card stays hidden while it is empty |
-| Bring back the Library or the sponsor page (paused until December 2027) | `gen.py` | `LIBRARY_ON` or `SPONSOR_ON` near the top |
+| Turn the Library or the sponsor page on or off (sponsors: off until the list reaches 5,000) | `gen.py` | `LIBRARY_ON` or `SPONSOR_ON` near the top |
 | What the guide's last page leads with | `guide_pdf.py` | `LEAD_OFFER`: "brief", or "ramadan" from 25 January to Eid |
 
 ## Design system

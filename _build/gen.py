@@ -27,8 +27,8 @@ BRIEFS = [
     ("11", "The Zakat Brief", "Work out your zakat correctly in one sitting.", "#F2B632", "#0E1630", "زكاة"),
     ("12", "The Halal Investing Brief", "Know what to check before you put money anywhere.", "#17837C", "#FFFFFF", "حلال"),
 ]
-# Paused until December 2027. Set to True to bring the pages, the menu links and the terms back.
-LIBRARY_ON = False
+# Library: on, because both printed books send readers to /bonus/. Sponsors: off until the list reaches 5,000.
+LIBRARY_ON = True
 SPONSOR_ON = False
 
 
@@ -900,6 +900,14 @@ terms = """
 <p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
 <h2>Education, not advice</h2>
 <p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. Our Briefs on anger, worry, grief and family are not therapy or medical care. If you are struggling to cope, or you or anyone at home is unsafe, contact a doctor, a counsellor or your local emergency services. We make no promise about the income or results you will achieve.</p>
+<h2>Your licence</h2>
+<p>When you buy a product, it is for your own personal use. Please do not resell it, publish it or share your download with others. If someone you know would benefit, send them to the site.</p>
+<h2>Books sold on Amazon</h2>
+<p>Printed and Kindle books from The Ummah Brief Library are sold by Amazon, so Amazon's own terms, delivery and returns apply to them.</p>
+<h2>Partners (affiliates)</h2>
+<p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
+<h2>Education, not advice</h2>
+<p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. We make no promise about the income or results you will achieve.</p>
 <h2>Your licence</h2>
 <p>When you buy a product, it is for your own personal use. Please do not resell it, publish it or share your download with others. If someone you know would benefit, send them to the site.</p>
 <h2>Mediation</h2>
@@ -1805,7 +1813,7 @@ rp += """
       <details><summary>I already have The Rizq Code or a Brief.</summary><p>Then you may not need the pack. Brief buyers can get The Rizq Code for $27 and their first Circle month free, from the email that came with the Brief.</p></details>
       <details><summary>Do I have to stay in the Circle?</summary><p>No. The first month is free and optional. If you start it and do not want to continue, cancel before the second month and you pay nothing more.</p></details>
       <details><summary>Will it tell me exactly how much zakat I owe?</summary><p>It walks you through the questions and the sums. Where scholars differ, such as on pensions, shares or the nisab, it tells you to ask a scholar you trust. It is general education, not a fatwa.</p></details>
-      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen.</p></details>
+      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen. A printed edition is sold on Amazon through The Ummah Brief Library.</p></details>
     </div>
   </div>
 </section>
