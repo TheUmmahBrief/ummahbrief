@@ -1813,7 +1813,7 @@ rp += """
       <details><summary>I already have The Rizq Code or a Brief.</summary><p>Then you may not need the pack. Brief buyers can get The Rizq Code for $27 and their first Circle month free, from the email that came with the Brief.</p></details>
       <details><summary>Do I have to stay in the Circle?</summary><p>No. The first month is free and optional. If you start it and do not want to continue, cancel before the second month and you pay nothing more.</p></details>
       <details><summary>Will it tell me exactly how much zakat I owe?</summary><p>It walks you through the questions and the sums. Where scholars differ, such as on pensions, shares or the nisab, it tells you to ask a scholar you trust. It is general education, not a fatwa.</p></details>
-      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen. A printed edition is sold on Amazon through The Ummah Brief Library.</p></details>
+      <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen. A printed edition is planned for Amazon. The Library page has the link as soon as it is out.</p></details>
     </div>
   </div>
 </section>
@@ -1968,7 +1968,7 @@ html, body { overflow-x: clip; }
 """
 books_html = ""
 for c, t, no, ar, ti, d, url in LIBRARY:
-    act = '<a class="btn btn-line" href="%s" rel="noopener">See it on Amazon</a>' % url if url else '<span class="soon-tag">Coming in January, insha\'Allah</span>'
+    act = '<a class="btn btn-line" href="%s" rel="noopener">See it on Amazon</a>' % url if url else '<span class="soon-tag">Coming soon, insha\'Allah</span>'
     books_html += '<div><div class="sleeve" style="--c:%s;--t:%s" aria-hidden="true"><span class="no">%s</span><span class="ar" lang="ar">%s</span><span class="ti">%s</span></div><h3>%s</h3><p>%s</p>%s</div>' % (c, t, no, ar, ti, ti, d, act)
 lib = head("../", "The Ummah Brief Library | Planners and journals for Muslim households",
            "Printed planners and journals from The Ummah Brief, sold on Amazon. Each one comes with a free bonus.",
