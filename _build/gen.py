@@ -27,8 +27,12 @@ BRIEFS = [
     ("11", "The Zakat Brief", "Work out your zakat correctly in one sitting.", "#F2B632", "#0E1630", "زكاة"),
     ("12", "The Halal Investing Brief", "Know what to check before you put money anywhere.", "#17837C", "#FFFFFF", "حلال"),
 ]
-# Library: on, because both printed books send readers to /bonus/. Sponsors: off until the list reaches 5,000.
-LIBRARY_ON = True
+# Library: off until the two printed books are submitted for Ramadan 2028 (November 2027). Their back covers print
+# ummahbrief.com/bonus, so turn it on before they are on sale. Sponsors: off until the list reaches 5,000.
+LIBRARY_ON = False
+# The family book. Empty until orders open: the form takes names for the first ten families.
+# On opening day paste the Systeme order form address here, then run this script.
+FAMILY_BOOK_URL = ""
 SPONSOR_ON = False
 
 
@@ -168,7 +172,7 @@ def head(root, title, desc, url, extra_css):
 
 
 def nav(root, cta_html):
-    links = [("The Briefs", root + "#briefs"), ("The Circle", root + "circle/"), ("The Rizq Code", root + "rizq-code/"), ("Riba Check", root + "riba-check/"), ("Mediation", root + "mediation/")] + ([("Ramadan", root + "ramadan/")] if RAMADAN_SEASON else [("Newsletter", root + "#newsletter")])
+    links = [("The Briefs", root + "#briefs"), ("Family book", root + "family-book/"), ("The Circle", root + "circle/"), ("The Rizq Code", root + "rizq-code/"), ("Mediation", root + "mediation/")] + ([("Ramadan", root + "ramadan/")] if RAMADAN_SEASON else [("Newsletter", root + "#newsletter")])
     t = "".join('<a class="t" href="%s">%s</a>' % (h, n) for n, h in links)
     m = "".join('<a href="%s">%s</a>' % (h, n) for n, h in links)
     return """<nav class="nav"><div class="wrap nav-in">
@@ -187,7 +191,7 @@ def footer(root):
   <div class="foot">
     <a class="wordmark" href="%(home)s"><img class="mark" src="%(r)sbrand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
+      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)sfamily-book/">The family book</a><a href="%(r)sletters-first/">Letters first</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
     </div>
   </div>
   <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
@@ -338,6 +342,12 @@ home_css = """
 .rmd li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.22); }
 .rmd li:first-child { border-top: 1px solid rgba(255,255,255,0.22); }
 @media (max-width: 820px) { .rmd { grid-template-columns: 1fr; gap: 26px; } .fan { max-width: 360px; } }
+.fam { background: #F3B33D; color: #3A1430; }
+.fam .lede, .fam .small { color: #4A2418; }
+.famg { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: center; }
+.famc img { width: 100%; height: auto; display: block; box-shadow: 14px 14px 0 #5E2147; }
+.fam .buy { margin-top: 24px; }
+@media (max-width: 820px) { .famg { grid-template-columns: 1fr; gap: 36px; } .famc { max-width: 220px; } }
 .med h2 { font-size: clamp(40px, 9vw, 92px); line-height: 0.95; letter-spacing: -0.045em; max-width: 10em; }
 .med .lede { margin: 24px 0 30px; max-width: 32em; }
 .news h2 { max-width: 12em; }
@@ -453,13 +463,25 @@ home += """
   </div>
 </section>
 
+<section class="fam" id="family">
+  <div class="wrap famg">
+    <a href="family-book/" class="famc"><img src="family-book/sample-cover.jpg" alt="Sample family book cover: Under the neem tree, the stories of Amina Begum" width="600" height="900"></a>
+    <div>
+      <h2>Keep their voice.</h2>
+      <p class="lede">Your mother answers ten questions by voice note, in her own language. We turn her answers into a printed book for her grandchildren, with her voice on every chapter.</p>
+      <div class="buy"><div class="price">$99</div><a class="btn btn-act" href="family-book/">See the family book</a></div>
+      <p class="small" style="margin-top:16px">Opening to ten families first. The book shown is a sample, and the family in it is made up.</p>
+    </div>
+  </div>
+</section>
+
 <section id="pillars">
   <div class="wrap">
     <h2>Wealth is where we start. It is not where we stop.</h2>
     <p class="lede">The Ummah Brief was built for the whole Muslim, not just the wallet.</p>
     <ul class="cover-list">
       <li><b>Wealth</b><span>Halal provision, income, and a way out of riba.</span><a class="link" href="rizq-code/">The Rizq Code</a></li>
-      <li><b>Home</b><span>Marriage, children, parents, and the relatives you miss.</span><a class="link" href="#briefs">The Briefs</a></li>
+      <li><b>Home</b><span>Marriage, children, parents, and the stories your family should keep.</span><a class="link" href="family-book/">The family book</a></li>
       <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The Briefs</a></li>
       <li><b>The ummah</b><span>What happened to Muslims around the world this week. Every Friday, always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
@@ -864,7 +886,10 @@ privacy = """
 <li><strong>A note on your device:</strong> when you sign up, your browser remembers one setting saying so, so the Riba Check does not ask for your email again. It holds no name, email or figures, and you can clear it by clearing your browser's site data.</li>
 <li><strong>The Ledger:</strong> the story you submit and your email address. Stories are only ever published with identifying details removed.</li>
 <li><strong>From the ground:</strong> your report, your email address and country, and the name you choose. We publish only the report, that name and the country, and only after you have seen the final words. We delete reports we do not use within six months.</li>
-<li><strong>Messages:</strong> whatever you send us by email.</li>
+<li><strong>The family book:</strong> the storyteller's voice recordings, the written stories, any photos you send, and names and delivery details. We use them only to make your book. We ask the storyteller to agree in their own recording. We never publish or share a story unless they give separate, clear permission.</li>
+<li><strong>My Ramadan Book:</strong> a parent sends their child's voice notes to us. We do not contact children, and we delete the recordings within 90 days of the book being finished, or sooner if you ask.</li>
+<li><strong>Letters first:</strong> a parent's email address, and the answers they choose to give. In the demo, recordings stay on your device and disappear when the page closes.</li>
+<li><strong>Messages:</strong> whatever you send us by email or WhatsApp.</li>
 </ul>
 <h2>How we use it</h2>
 <ul>
@@ -876,7 +901,7 @@ privacy = """
 <h2>Mediation requests</h2>
 <p>What you share in a mediation request is treated as confidential. It is read only for the purpose of responding to you, it is never used for marketing, and it is never published.</p>
 <h2>Services we use</h2>
-<p>We use trusted providers to run the site and deliver email, and they process your information on our behalf: Formspree (forms), Beehiiv and Systeme.io (email and checkout), PayPal (payments), and GitHub Pages and Netlify (hosting). Some of them store data outside your country.</p>
+<p>We use trusted providers to run the site and deliver email, and they process your information on our behalf: Formspree (forms), Beehiiv and Systeme.io (email and checkout), PayPal (payments), GitHub Pages and Netlify (hosting), WhatsApp (family book messages), AI tools that write down and translate recordings, and a printing company (family books). Some of them store data outside your country.</p>
 <h2>How long we keep it</h2>
 <p>We keep your email address until you unsubscribe or ask us to delete it. We keep purchase records for as long as tax law requires. We delete mediation requests once the matter is closed, unless you ask us to keep them.</p>
 <h2>Your rights</h2>
@@ -887,7 +912,7 @@ privacy = """
 terms = """
 <p>These terms apply when you use ummahbrief.com or buy from The Ummah Brief.</p>
 <h2>What we sell</h2>
-<p>We sell digital educational products, including The Rizq Code and the Briefs. Prices are shown in US dollars and are charged once unless a product clearly says it is a subscription.</p>
+<p>We sell digital educational products, including The Rizq Code and the Briefs, and printed family books made to order. Prices are shown in US dollars and are charged once unless a product clearly says it is a subscription.</p>
 <h2>Delivery</h2>
 <p>Digital products are delivered by email straight after payment. If yours has not arrived within an hour, check your spam folder, then email <a href="mailto:salaam@ummahbrief.com">salaam@ummahbrief.com</a>.</p>
 <h2>Refunds</h2>
@@ -897,18 +922,12 @@ terms = """
 <p>The Rizq Circle is a subscription, billed through PayPal every month or every year until you cancel. You can cancel at any time from your PayPal account or by emailing us, and you keep access until the end of the period you have paid for. If the Circle is not for you, email us within 14 days of your first payment and we will refund it in full. Later payments are not refunded, but you can cancel before the next one. Briefs are available to members for as long as they stay members. The Rizq Code included with a yearly membership is yours to keep.</p>
 <h2>The Ramadan Money Pack</h2>
 <p>The Ramadan Money Pack is a one-off purchase that bundles products we also sell separately. It includes The Rizq Code, so it carries The Rizq Code's 30-day money-back guarantee. The free first month of The Rizq Circle that comes with it is optional: you choose whether to start it, and if you do, the Circle's own terms apply from the second month.</p>
+<h2>The family book</h2>
+<p>The family book is made to order from your family's own recordings. You can cancel for a full refund at any time before you approve the book for printing. After that it is printed for you alone, so it can't be returned, but if it arrives damaged or with a printing fault we will replace it. Your family checks the translation and the facts, and you approve the final book. The storyteller owns their stories and recordings. We keep the voice pages online for at least five years, and we send you every recording to keep. We may decline a story that could harm or expose someone.</p>
 <h2>Partners (affiliates)</h2>
 <p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
 <h2>Education, not advice</h2>
 <p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. Our Briefs on anger, worry, grief and family are not therapy or medical care. If you are struggling to cope, or you or anyone at home is unsafe, contact a doctor, a counsellor or your local emergency services. We make no promise about the income or results you will achieve.</p>
-<h2>Your licence</h2>
-<p>When you buy a product, it is for your own personal use. Please do not resell it, publish it or share your download with others. If someone you know would benefit, send them to the site.</p>
-<h2>Books sold on Amazon</h2>
-<p>Printed and Kindle books from The Ummah Brief Library are sold by Amazon, so Amazon's own terms, delivery and returns apply to them.</p>
-<h2>Partners (affiliates)</h2>
-<p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
-<h2>Education, not advice</h2>
-<p>Everything we publish is general education. It is not personal financial, investment, tax or legal advice, and it is not a fatwa. We do not know your circumstances. Before making a financial decision, speak to a qualified adviser, and take religious questions to a scholar you trust. We make no promise about the income or results you will achieve.</p>
 <h2>Your licence</h2>
 <p>When you buy a product, it is for your own personal use. Please do not resell it, publish it or share your download with others. If someone you know would benefit, send them to the site.</p>
 <h2>Mediation</h2>
@@ -922,7 +941,7 @@ for slug, ttl, body in [("privacy", "Privacy notice", privacy), ("terms", "Terms
     page = head("../", ttl + " | The Ummah Brief", ttl + " for The Ummah Brief.", "https://ummahbrief.com/%s/" % slug, doc_css)
     page += "\n<!-- DRAFT written November 2026. Read it, correct anything that is not true of how you operate, and have it checked before relying on it. -->\n"
     page += nav("../", "")
-    page += '<main><div class="wrap"><h1>%s</h1><p class="small">Last updated 15 November 2026</p>%s</div></main>\n' % (ttl, body)
+    page += '<main><div class="wrap"><h1>%s</h1><p class="small">Last updated 24 December 2026</p>%s</div></main>\n' % (ttl, body)
     page += footer("../")
     page += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
     write("%s/index.html" % slug, page)
@@ -1479,6 +1498,195 @@ gr += footer("../")
 gr += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
 write("ground/index.html", gr)
 
+# ───────────────────────── THE FAMILY BOOK ─────────────────────────
+fb_css = lg_css + """
+.hero.sun { background: #F3B33D; color: #3A1430; padding: 50px 0 64px; }
+.hero.sun h1 { color: #5E2147; }
+.hero.sun .lede { color: #4A2418; margin-bottom: 26px; }
+.hero.sun .small { color: #4A2418; margin-top: 16px; }
+.hg { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+.hg img { width: 100%; max-width: 340px; height: auto; display: block; box-shadow: 14px 14px 0 #5E2147; }
+.chap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; max-width: 900px; }
+.chap img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); }
+.std { list-style: none; margin-top: 24px; max-width: 800px; border-top: 3px solid var(--ink); }
+.std li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.std li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; margin-top: 5px; background: #5E2147; }
+.fq { max-width: 800px; margin-top: 24px; border-top: 3px solid var(--ink); }
+.fq details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+.fq summary { font-family: var(--display); font-weight: 700; font-size: 20px; cursor: pointer; }
+.fq p { margin-top: 10px; }
+.plum { background: #5E2147; color: #fff; } .plum .lede, .plum .small { color: #F6E4EE; } .plum .small a { color: #fff; }
+.plum .form-card, .plum .form-card .small { color: var(--ink); } .plum .form-card .small a { color: var(--ink); }
+@media (max-width: 820px) { .hg { grid-template-columns: 1fr; gap: 38px; } .hg img { max-width: 230px; } .chap { gap: 12px; } }
+"""
+fb = head("../", "The family book: your parent's stories, in their own voice | The Ummah Brief",
+          "They answer ten questions by voice note, in their own language. We turn the answers into a printed book for the grandchildren, with their voice on every chapter.",
+          "https://ummahbrief.com/family-book/", fb_css)
+fb += "\n<!-- First ten families and later interest arrive in Formspree labelled 'Family book'. Child pilot: 'My Ramadan Book pilot'. The order link is FAMILY_BOOK_URL in gen.py. -->\n"
+fb_cta = '<a class="btn btn-act" href="%s">Order a family book</a>' % FAMILY_BOOK_URL if FAMILY_BOOK_URL else '<a class="btn btn-act" href="#ask">Ask for a place</a>'
+fb += nav("../", '<a class="btn btn-act btn-sm" href="%s">%s</a>' % (FAMILY_BOOK_URL or "#ask", "Order" if FAMILY_BOOK_URL else "Ask"))
+fb += """
+<header class="hero sun" id="top">
+  <div class="wrap hg">
+    <div>
+      <h1>Keep their voice.</h1>
+      <p class="lede">Your mother, your father or your grandmother answers ten questions by voice note, in their own language. We turn the answers into a printed book your children can read, with their voice on every chapter.</p>
+      %(cta)s
+      <p class="small">$99 for one printed book. Delivery is added before you pay.</p>
+    </div>
+    <img src="sample-cover.jpg" alt="Sample cover: Under the neem tree, the stories of Amina Begum" width="600" height="900">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How it works.</h2>
+    <ol class="how">
+      <li><div><b>You tell us about them</b><span>Their name, their language and the questions you have always wanted to ask.</span></div></li>
+      <li><div><b>They get one question at a time on WhatsApp</b><span>They answer by talking, whenever they like. No typing and no new app.</span></div></li>
+      <li><div><b>We write it down and put it into English</b><span>In their way of speaking, not ours. Their own words stay beside it.</span></div></li>
+      <li><div><b>Your family checks every page</b><span>Names, places, meaning. Nothing is printed until you approve it.</span></div></li>
+      <li><div><b>The book arrives</b><span>Scan the square on any chapter and hear them tell it.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <h2>Look inside.</h2>
+    <p class="lede">This is a sample. Amina and her family are made up, to show you what a chapter feels like.</p>
+    <div class="chap">
+      <img src="sample-english.jpg" alt="A sample chapter in English, called I never needed a clock" width="600" height="900" loading="lazy">
+      <img src="sample-urdu.jpg" alt="The same chapter in Urdu, with a square to scan and hear the recording" width="600" height="900" loading="lazy">
+    </div>
+    <p style="margin-top:26px"><a class="link" href="family-book-sample.pdf">Open the sample book (PDF)</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you get.</h2>
+    <ul class="std">
+      <li><span>One printed book with ten chapters, in English and in their own language.</span></li>
+      <li><span>Their voice on every chapter, kept online for at least five years.</span></li>
+      <li><span>Every recording and a digital copy of the book, sent to you to keep.</span></li>
+      <li><span>Extra copies for brothers, sisters and cousins, at a lower price we confirm before you order.</span></li>
+    </ul>
+    <h2 style="margin-top:50px">Fair questions.</h2>
+    <div class="fq">
+      <details><summary>Which languages?</summary><p>We start with Urdu, Arabic, Afrikaans and English. Someone in your family needs to speak the language, so they can check our translation. If yours is not here, tell us and we will be honest about whether we can do it well.</p></details>
+      <details><summary>How long does it take?</summary><p>About three weeks of questions, a week for your family to check, and then printing and delivery. We tell you a realistic date before you pay.</p></details>
+      <details><summary>Do you use AI?</summary><p>Yes. AI tools write down and translate the recordings. A person reads every page, and your family approves the book. We never invent a memory or a word they did not say.</p></details>
+      <details><summary>Will anyone else hear the stories?</summary><p>No. The book and the voice pages are for your family. We share a story only if the person who told it gives us separate permission, and it is fine to say no.</p></details>
+      <details><summary>What if a question is painful?</summary><p>They can skip it, stop, or come back later. You can also remove any question before we begin.</p></details>
+      <details><summary>What if I change my mind?</summary><p>You can cancel for a full refund any time before you approve the book for printing.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="plum" id="ask">
+  <div class="wrap">
+    <h2>%(ftitle)s</h2>
+    <p class="lede">%(flede)s</p>
+    <div class="form-card">
+      <form data-ok="#fbOk" action="https://formspree.io/f/xnjyanyb" method="POST">
+        <input type="hidden" name="source" value="Family book">
+        <div class="two">
+          <div class="field"><label for="f-name">Your first name</label><input id="f-name" type="text" name="name" autocomplete="given-name" required></div>
+          <div class="field"><label for="f-email">Your email address</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-who">Whose stories?</label><select id="f-who" name="storyteller" required><option value="">Choose</option><option>My mother</option><option>My father</option><option>A grandparent</option><option>Another relative</option><option>My own</option></select></div>
+          <div class="field"><label for="f-lang">Which language do they speak best?</label><input id="f-lang" type="text" name="language" required></div>
+        </div>
+        <div class="field"><label for="f-q">One thing you have always wanted to ask them (optional)</label><textarea id="f-q" name="question"></textarea></div>
+        <button type="submit" class="btn btn-act btn-block">Ask for a place</button>
+        <p class="small" style="margin-top:12px">You are not paying anything yet. See our <a href="../privacy/">privacy notice</a>.</p>
+      </form>
+      <div class="ok" id="fbOk" role="status">JazakAllahu khayran. We will write to you before orders open. Until then, call them and ask that question.</div>
+    </div>
+  </div>
+</section>
+
+<section id="child">
+  <div class="wrap">
+    <h2>For children: My Ramadan Book.</h2>
+    <p class="lede">Your child sends one short voice note a day this Ramadan: what they fasted, what they gave, what made them laugh. After Eid it becomes their own book. We are trying it with five families this year, free, and asking them to tell us honestly what to fix.</p>
+    <div class="form-card">
+      <form data-ok="#mrOk" action="https://formspree.io/f/xnjyanyb" method="POST">
+        <input type="hidden" name="source" value="My Ramadan Book pilot">
+        <div class="two">
+          <div class="field"><label for="m-email">Parent's email address</label><input id="m-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="m-age">Child's age</label><select id="m-age" name="child_age" required><option value="">Choose</option><option>5 or 6</option><option>7 or 8</option><option>9 or 10</option><option>11 or 12</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" name="parent" value="yes" required><span>I am the child's parent or guardian, and I will send the voice notes myself.</span></label>
+        <button type="submit" class="btn btn-act btn-block">Ask to join the five</button>
+        <p class="small" style="margin-top:12px">Please don't tell us your child's name here. We never contact children. <a href="../privacy/">Privacy</a></p>
+      </form>
+      <div class="ok" id="mrOk" role="status">Thank you. We will write to five families before Ramadan begins, insha'Allah, and tell everyone else when the book opens.</div>
+    </div>
+  </div>
+</section>
+""" % {"cta": fb_cta,
+       "ftitle": "Order yours." if FAMILY_BOOK_URL else "The first ten families.",
+       "flede": "Ready now? Use the order button at the top. Have a question first? Send it here." if FAMILY_BOOK_URL else "We are making ten books first, carefully, before we open to everyone. Tell us about yours."}
+fb += footer("../")
+fb += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
+write("family-book/index.html", fb)
+
+# ───────────────────────── LETTERS FIRST (the Qaida app idea: interest page and demo) ─────────────────────────
+lf_css = lg_css + """
+.hero.yel { background: #FFC93C; color: #241C52; } .hero.yel h1 { color: #241C52; } .hero.yel .lede { color: #3A3073; margin-bottom: 26px; }
+"""
+lf = head("../", "Letters first: five minutes of Qaida before the tablet opens | The Ummah Brief",
+          "An app we are testing. Your child practises five Arabic letters aloud, then their tablet opens. Try the demo and tell us if your family would use it.",
+          "https://ummahbrief.com/letters-first/", lf_css)
+lf += "\n<!-- Interest arrives in Formspree labelled 'Letters first'. The demo is /letters-first/demo/. -->\n"
+lf += nav("../", '<a class="btn btn-act btn-sm" href="demo/">Try it</a>')
+lf += """
+<header class="hero yel" id="top">
+  <div class="wrap">
+    <h1>Letters first. Then the tablet.</h1>
+    <p class="lede">Your child taps a game. The tablet asks for five letters of Qaida first. They listen, they say them, and it opens. You hear how they did.</p>
+    <a class="btn btn-act" href="demo/">Try the demo</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What this is, honestly.</h2>
+    <ol class="how">
+      <li><div><b>It is an idea with a demo</b><span>The app does not exist yet. The demo cannot lock a real tablet, and it uses a computer voice where a qualified teacher's recording will be.</span></div></li>
+      <li><div><b>It helps a teacher, it does not replace one</b><span>It gets the practice done at home. It never tells your child they are wrong.</span></div></li>
+      <li><div><b>We build it only if families want it</b><span>So your answer below matters.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="white" id="tell">
+  <div class="wrap">
+    <h2>Would your family use it?</h2>
+    <div class="form-card">
+      <form data-ok="#lfOk" action="https://formspree.io/f/xnjyanyb" method="POST">
+        <input type="hidden" name="source" value="Letters first">
+        <div class="field"><label for="l-email">Parent's email address</label><input id="l-email" type="email" name="email" autocomplete="email" required></div>
+        <div class="field"><label for="l-hard">What is hardest about getting your child to practise at home?</label><textarea id="l-hard" name="hardest" required></textarea></div>
+        <div class="two">
+          <div class="field"><label for="l-dev">What does your child use?</label><select id="l-dev" name="device" required><option value="">Choose</option><option>iPad or iPhone</option><option>Android tablet or phone</option><option>Both</option><option>No device of their own</option></select></div>
+          <div class="field"><label for="l-pay">What would be a fair price a month?</label><input id="l-pay" type="text" name="fair_price"></div>
+        </div>
+        <button type="submit" class="btn btn-act btn-block">Tell us, and join the list</button>
+        <p class="small" style="margin-top:12px">Please leave out your child's name. See our <a href="../privacy/">privacy notice</a>.</p>
+      </form>
+      <div class="ok" id="lfOk" role="status">Thank you. We read every answer. If we build it, you will hear first, insha'Allah.</div>
+    </div>
+  </div>
+</section>
+"""
+lf += footer("../")
+lf += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
+write("letters-first/index.html", lf)
+
 # ───────────────────────── THE RIZQ CIRCLE ─────────────────────────
 CIRCLE_MONTHS = [
     ("Month 1", "The freeze", "Stop new riba coming in, and put every debt in order, with the Riba Exit Brief."),
@@ -1951,9 +2159,10 @@ pa += """
       <li><div><b>A single Brief</b><span>Our $9 audio Briefs. You keep almost all of it</span></div><em>90%</em></li>
       <li><div><b>The Ramadan Money Pack</b><span>$49, from 25 January to Eid al-Fitr</span></div><em>40%</em></li>
       <li><div><b>The Rizq Code</b><span>$39</span></div><em>50%</em></li>
+      <li><div><b>The family book</b><span>$20 for every $99 book, once orders open to everyone</span></div><em>$20</em></li>
       <li><div><b>The Rizq Circle</b><span>Of every payment, for as long as the member stays</span></div><em>30%</em></li>
     </ul>
-    <p class="small" style="margin-top:16px">Commissions are paid through Systeme after each product's refund period ends.</p>
+    <p class="small" style="margin-top:16px">Commissions are paid through Systeme after each product's refund period ends. For the family book, that is once the book has gone to print.</p>
   </div>
 </section>
 
