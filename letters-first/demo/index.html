@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Letters first demo</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="icon" type="image/png" href="/favicon-32x32.png">
+<style>
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url(naskh.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--sun:#ffc93c;--ink:#241c52;--coral:#e8412f;--paper:#fff;--soft:#efeafc;--wood:#a9683a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:800;line-height:1.08}
+button,select{font:inherit;color:inherit;min-height:48px;border:0;border-radius:16px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #2f7bff;outline-offset:2px}
+.big{background:var(--coral);color:#fff;font-weight:700;font-size:20px;padding:12px 26px}
+.alt{background:var(--paper);font-weight:700;padding:10px 20px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#fff;padding:10px 16px}
+#top h1{font-size:22px}#top p{font-size:14px;opacity:.85}
+#tabs{display:flex;background:#3a3073;border-radius:16px;padding:4px}
+#tabs button{background:none;color:#fff;padding:0 18px;min-height:44px;border-radius:12px;font-weight:700}
+#tabs [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+main{display:grid;gap:18px;padding:0 0 18px;min-height:calc(100% - 78px)}
+main>section{min-height:560px;overflow:hidden;position:relative}
+@media(max-width:899px){body[data-v=child] #parent,body[data-v=parent] #child{display:none}}
+@media(min-width:900px){#tabs{display:none}main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1240px;margin:auto;padding:6px 20px 24px}main{align-items:start}main>section{border-radius:34px;border:10px solid #120d30;height:calc(100vh - 110px);min-height:600px}#parent{overflow-y:auto}}
+</style>
+<header id="top"><div><h1>Letters first</h1><p>Demo with a sample child. <a href="../" style="color:#fff">Tell us what you think</a></p></div>
+<div id="tabs" role="group" aria-label="Whose screen"><button id="t-child">Child</button><button id="t-parent">Parent</button></div></header>
+<main>
+<style>
+#child{background:var(--sun);display:grid;grid-template-rows:1fr;text-align:center}
+.scr{padding:26px 18px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;z-index:1}
+.scr h2{font-size:clamp(30px,7vw,42px);text-wrap:balance}
+#child::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-190px;height:330px;border-radius:50%;background:#ffb01f}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:16px;justify-content:center;width:100%}
+.app{background:var(--c);color:#fff;height:128px;border-radius:30px;font-weight:700;font-size:19px;position:relative;display:grid;place-items:center;align-content:center;gap:4px}
+.app svg{width:50px;height:50px}.app.off{background:#6d6592}
+.app .lk{position:absolute;right:10px;top:10px;width:30px;height:30px;background:#fff;border-radius:50%;padding:6px}
+.board{width:min(250px,62vw);background:var(--wood);border-radius:22px 22px 60px 60px;padding:14px;position:relative;margin-top:34px;box-shadow:inset -8px -8px 0 #8d5229,0 10px 0 #d99a17}
+.board::before{content:"";position:absolute;left:50%;top:-34px;width:58px;height:40px;margin-left:-29px;border-radius:18px 18px 0 0;background:radial-gradient(circle at 50% 42%,var(--sun) 0 8px,var(--wood) 9px)}
+.board b{display:grid;place-items:center;background:#fff6df;border-radius:14px 14px 48px 48px;height:min(200px,48vw);font:600 min(120px,29vw)/1 "Noto Naskh Arabic","Geeza Pro",serif;position:relative}
+.dots{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.dots li{width:34px;height:34px;border-radius:50%;background:#fff8;display:grid;place-items:center;font:600 19px/1 "Noto Naskh Arabic","Geeza Pro",serif}
+.dots .now{background:#fff;outline:3px solid var(--ink)}.dots .ok{background:var(--ink);color:#fff}
+.rec{animation:pu 1s infinite alternate}@keyframes pu{to{transform:scale(1.07)}}
+.say{min-height:50px;max-width:34ch}
+#clock{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid #fff;border-radius:16px;padding:10px 18px;z-index:9;width:max-content;max-width:90vw}
+</style>
+<section id="child" aria-live="polite" aria-label="The child's tablet"></section>
+<style>
+#parent{background:var(--paper);padding:24px 20px 30px}
+#parent h2{font-size:30px;margin-bottom:4px}#parent h3{font-size:20px;margin:26px 0 8px;line-height:1.2}
+.clip{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 0;border-top:2px solid var(--soft)}
+.clip>b{font:600 30px/1 "Noto Naskh Arabic","Geeza Pro",serif;background:var(--sun);border-radius:14px;height:48px;display:grid;place-items:center}
+.clip .row{justify-content:flex-start;grid-column:1/-1}
+.clip button{background:var(--soft);padding:6px 14px;font-weight:700;font-size:16px;min-height:44px}
+.clip [aria-pressed=true]{background:var(--ink);color:#fff}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;min-height:52px;border-top:2px solid var(--soft)}
+.set select{background:var(--soft);padding:0 12px;font-size:16px;font-weight:700}
+.set input{width:28px;height:28px;accent-color:var(--coral)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:14px}
+.week i{display:block;height:34px;border-radius:10px;background:var(--soft);margin-bottom:2px}.week .y i{background:var(--sun)}
+.note{font-size:15px;color:#4d4677}
+</style>
+<section id="parent" aria-label="The parent's phone"></section>
+</main><div id="toast" role="status" hidden></div>
+<script>
+{
+const L=[['ا','alif','أَلِف'],['ب','baa','بَا'],['ت','taa','تَا'],['ث','thaa','ثَا'],['ج','jeem','جِيم'],['ح','haa','حَا'],['خ','khaa','خَا'],['د','daal','دَال'],['ذ','dhaal','ذَال'],['ر','raa','رَا'],['ز','zaay','زَاي'],['س','seen','سِين'],['ش','sheen','شِين'],['ص','saad','صَاد'],['ض','daad','ضَاد'],['ط','taa (heavy)','طَا'],['ظ','dhaa (heavy)','ظَا'],['ع','ayn','عَيْن'],['غ','ghayn','غَيْن'],['ف','faa','فَا'],['ق','qaaf','قَاف'],['ك','kaaf','كَاف'],['ل','laam','لَام'],['م','meem','مِيم'],['ن','noon','نُون'],['ه','haa (light)','هَا'],['و','waaw','وَاو'],['ي','yaa','يَا']];
+const ic=p=>`<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const A={Videos:['#e8412f','<rect x="5" y="10" width="38" height="28" rx="7"/><path d="M20 18l10 6-10 6z" fill="#fff"/>'],Games:['#7a3fd1','<rect x="4" y="14" width="40" height="22" rx="11"/><path d="M12 25h8M16 21v8M32 23v.1M36 28v.1"/>'],Cartoons:['#0b7fab','<circle cx="24" cy="26" r="15"/><path d="M12 14L9 6M36 14l3-8M18 23v.1M30 23v.1M17 31q7 6 14 0"/>'],Drawing:['#c2277d','<path d="M8 40l3-11L33 7l8 8-22 22z"/><path d="M28 12l8 8"/>']};
+const lock='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="#241c52" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="3" fill="#241c52"/></svg>';
+const $=i=>document.getElementById(i),K='letters-first-demo';
+const five=p=>[0,1,2,3,4].map(n=>(p+n)%28);
+const fresh=(p=0)=>({v:'child',step:'home',i:0,start:p,pos:p+5,today:five(p),marks:{},said:{},mins:30,until:0,day:1,apps:{Videos:true,Games:true,Cartoons:true,Drawing:false}});
+let s=fresh();try{s={...s,...JSON.parse(sessionStorage.getItem(K)||'{}')}}catch{}
+const clips={};let rec=null,busy=false,pretend=false,msg='',tt;
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(s))}catch{}};
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+const open=()=>s.until>Date.now();
+const left=()=>{const t=Math.max(0,Math.ceil((s.until-Date.now())/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+
+function teacher(n){
+  const y=window.speechSynthesis,v=y&&y.getVoices().find(x=>/^ar/i.test(x.lang));
+  if(!v){toast('No Arabic voice on this device. Please say "'+L[n][1]+'" for the child.');return}
+  y.cancel();const u=new SpeechSynthesisUtterance(L[n][2]);u.voice=v;u.lang=v.lang;u.rate=.7;y.speak(u)}
+function playClip(n){if(clips[n])new Audio(clips[n]).play().catch(()=>toast('This device could not play the clip.'));else toast('No recording here. In the app, you would hear the child.')}
+
+async function say(n){
+  if(rec){rec.stop();return}
+  if(busy)return;busy=true;msg='';
+  const ok=t=>{s.said[n]=true;msg=t;busy=false;draw()};
+  let st;
+  if(!pretend)try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{pretend=true}
+  if(pretend||!window.MediaRecorder){if(st)st.getTracks().forEach(t=>t.stop());pretend=true;live=true;draw();setTimeout(()=>{live=false;ok('Practice mode: the microphone is off here, so nothing was recorded.')},1800);return}
+  const ch=[];let loud=0,cx,tm;
+  try{cx=new AudioContext();const an=cx.createAnalyser(),b=new Float32Array(1024);cx.createMediaStreamSource(st).connect(an);tm=setInterval(()=>{an.getFloatTimeDomainData(b);loud=Math.max(loud,Math.sqrt(b.reduce((a,x)=>a+x*x,0)/1024))},60)}catch{loud=1}
+  rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);
+  const cut=setTimeout(()=>rec&&rec.stop(),4000);
+  rec.onstop=()=>{clearTimeout(cut);clearInterval(tm);st.getTracks().forEach(t=>t.stop());if(cx)cx.close();const ty=rec.mimeType;rec=null;live=false;
+    if(loud<.01){busy=false;msg='I couldn\'t hear you. Try once more, nice and loud.';draw();return}
+    if(clips[n])URL.revokeObjectURL(clips[n]);clips[n]=URL.createObjectURL(new Blob(ch,{type:ty}));ok('Lovely. Listen to the teacher, then to you.')};
+  live=true;rec.start();busy=false;draw()}
+let live=false;
+
+function child(){
+  const n=s.today[s.i],[g,nm]=L[n];
+  if(s.step==='gate')return`<div class="scr"><h2>Your letters first, Maryam</h2><div class="board"><b lang="ar">${L[s.today[0]][0]}</b></div><p>Five letters, then ${s.mins} minutes.</p><div class="row"><button class="big" data-a="begin">Start</button><button class="alt" data-a="home">Not now</button></div></div>`;
+  if(s.step==='lesson')return`<div class="scr"><ul class="dots" aria-label="Letter ${s.i+1} of 5">${s.today.map((x,k)=>`<li lang="ar" class="${k<s.i?'ok':k===s.i?'now':''}">${L[x][0]}</li>`).join('')}</ul>
+  <div class="board"><b lang="ar">${g}</b></div><h2>${nm}</h2>
+  <div class="row"><button class="alt" data-a="hear" ${live?'disabled':''}>Hear the teacher</button><button class="${s.said[n]&&!live?'alt':'big'} ${live?'rec':''}" data-a="say">${live?(pretend?'Listening':'Listening. Tap to stop'):s.said[n]?'Say it again':'Now you say it'}</button></div>
+  <p class="say">${msg||(live?'':'Listen, then say it.')}</p>
+  ${s.said[n]&&!live?`<div class="row">${clips[n]?'<button class="alt" data-a="me">Hear me</button>':''}<button class="big" data-a="next">${s.i<4?'Next letter':'Finish'}</button></div>`:''}</div>`;
+  if(s.step==='done')return`<div class="scr"><h2>Masha'Allah, Maryam. All five.</h2><ul class="dots">${s.today.map(x=>`<li class="ok" lang="ar">${L[x][0]}</li>`).join('')}</ul><div id="clock">${left()}</div><p>Your tablet is open.</p><button class="big" data-a="home">Go to my apps</button></div>`;
+  const o=open();
+  return`<div class="scr"><h2>${o?'Your tablet is open':'Salaam, Maryam'}</h2>${o?`<div id="clock">${left()}</div>`:'<p>Tap Videos to see what happens.</p>'}
+  <div class="apps">${Object.entries(A).map(([k,[c,p]])=>{const x=s.apps[k]&&!o;return`<button class="app ${x?'off':''}" style="--c:${c}" data-app="${k}" aria-label="${k}${x?', locked':''}">${ic(p)}${k}${x?lock:''}</button>`}).join('')}</div>
+  ${o?'<button class="alt" data-a="relock">Skip to time up</button>':''}</div>`}
+
+function parent(){
+  const did=s.today.filter(n=>s.said[n]),day=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  return`<h2>Maryam, day ${s.day}</h2><p class="note">${did.length===5?'All five letters practised today.':did.length?did.length+' of 5 letters practised so far.':'No practice yet. Finish the child\'s lesson to fill this in.'}</p>
+  ${did.map(n=>`<div class="clip"><b lang="ar">${L[n][0]}</b><strong>${L[n][1]}</strong><div class="row"><button data-play="${n}">${clips[n]?'Play':'No clip'}</button><button data-m="${n}" data-w="good" aria-pressed="${s.marks[n]==='good'}">Well done</button><button data-m="${n}" data-w="again" aria-pressed="${s.marks[n]==='again'}">Practise again</button></div></div>`).join('')}
+  ${did.length===5?`<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="big" data-a="tomorrow">See tomorrow's lesson</button></div><p class="note" style="margin-top:8px">Letters marked "Practise again" come back first.</p>`:''}
+  <h3>This week (sample)</h3><div class="week">${day.map((d,k)=>`<div class="${k<4?'y':''}"><i></i>${d}</div>`).join('')}</div>
+  <h3>Your rules</h3>
+  <label class="set">Time earned<select id="mins">${[15,30,45,60].map(m=>`<option value="${m}" ${m===s.mins?'selected':''}>${m} minutes</option>`).join('')}</select></label>
+  <label class="set">Start from<select id="from">${[0,5,10,15,20,23].map(p=>`<option value="${p}" ${p===s.start?'selected':''}>${L[p][1]} ${L[p][0]}</option>`).join('')}</select></label>
+  ${Object.keys(A).map(k=>`<label class="set">Lock ${k}<input type="checkbox" id="lock-${k}" data-lock="${k}" ${s.apps[k]?'checked':''}></label>`).join('')}
+  <h3>About this demo</h3><p class="note">It doesn't lock a real device or judge recitation. The computer voice stands in for a qualified teacher's recording. Clips stay on this page and vanish when you close it.</p>
+  <button class="alt" style="background:var(--soft);margin-top:12px" data-a="reset">Start the demo again</button>`}
+
+function draw(){save();document.body.dataset.v=s.v;for(const v of['child','parent'])$('t-'+v).setAttribute('aria-pressed',s.v===v);$('child').innerHTML=child();$('parent').innerHTML=parent()}
+const wipe=()=>{for(const k in clips){URL.revokeObjectURL(clips[k]);delete clips[k]}msg=''};
+const act={
+  begin(){s.step='lesson';s.i=0;msg=''},home(){s.step='home'},hear(){teacher(s.today[s.i])},me(){playClip(s.today[s.i])},
+  next(){msg='';if(s.i<4)s.i++;else{s.step='done';s.until=Date.now()+s.mins*6e4}},
+  relock(){s.until=0;s.step='home'},reset(){wipe();s=fresh()},
+  tomorrow(){const r=s.today.filter(n=>s.marks[n]==='again'),add=[];while(r.length+add.length<5){const n=s.pos++%28;if(!r.includes(n))add.push(n)}wipe();Object.assign(s,{today:[...r,...add],marks:{},said:{},until:0,step:'gate',i:0,day:s.day+1,v:'child'})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='t-child'||b.id==='t-parent'){s.v=b.id.slice(2);draw();scrollTo(0,0)}
+  else if(d.a==='say')say(s.today[s.i]);
+  else if(live)return;
+  else if(d.a){act[d.a]();if(d.a!=='hear'&&d.a!=='me'){draw();if(d.a==='tomorrow'||d.a==='reset')scrollTo(0,0)}}
+  else if(d.app){if(s.apps[d.app]&&!open()){s.step='gate';draw()}else toast(d.app+' would open now.')}
+  else if(d.play)playClip(+d.play);
+  else if(d.m){s.marks[d.m]=d.w;draw();document.querySelector(`[data-m="${d.m}"][data-w="${d.w}"]`)?.focus()}});
+document.addEventListener('change',e=>{const t=e.target;if(live)return draw();
+  if(t.id==='mins')s.mins=+t.value;else if(t.id==='from'){wipe();s={...fresh(+t.value),v:s.v,mins:s.mins,apps:s.apps}}else if(t.dataset.lock)s.apps[t.dataset.lock]=t.checked;draw();$(t.id)?.focus()});
+setInterval(()=>{const c=$('clock');if(!c)return;if(!open()){s.step='home';draw();toast('Time is up. The tablet is locked again.')}else c.textContent=left()},1000);
+window.speechSynthesis?.getVoices();draw();
+}
+</script></body></html>
