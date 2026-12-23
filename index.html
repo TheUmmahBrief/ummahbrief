@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Ummah Brief | Halal wealth, family and unity for the Muslim household</title>
-<meta name="description" content="You earn halal. So why is nothing left at the end of the month? Get the free guide, and see the Briefs: short audio guides for Muslim households.">
+<title>The Ummah Brief | Practical help for wealth, family and faith at home</title>
+<meta name="description" content="Short audio guides for the parts of deen that are hard at home: leaving riba, holding your anger, writing your will, mending family ties. Start with a free guide.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F1B3D">
-<meta property="og:title" content="The Ummah Brief | Halal wealth, family and unity for the Muslim household">
-<meta property="og:description" content="You earn halal. So why is nothing left at the end of the month? Get the free guide, and see the Briefs: short audio guides for Muslim households.">
+<meta property="og:title" content="The Ummah Brief | Practical help for wealth, family and faith at home">
+<meta property="og:description" content="Short audio guides for the parts of deen that are hard at home: leaving riba, holding your anger, writing your will, mending family ties. Start with a free guide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ummahbrief.com/">
 <meta property="og:image" content="https://ummahbrief.com/share.png">
@@ -208,6 +208,12 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 .rmd li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.22); }
 .rmd li:first-child { border-top: 1px solid rgba(255,255,255,0.22); }
 @media (max-width: 820px) { .rmd { grid-template-columns: 1fr; gap: 26px; } .fan { max-width: 360px; } }
+.fam { background: #F3B33D; color: #3A1430; }
+.fam .lede, .fam .small { color: #4A2418; }
+.famg { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: center; }
+.famc img { width: 100%; height: auto; display: block; box-shadow: 14px 14px 0 #5E2147; }
+.fam .buy { margin-top: 24px; }
+@media (max-width: 820px) { .famg { grid-template-columns: 1fr; gap: 36px; } .famc { max-width: 220px; } }
 .med h2 { font-size: clamp(40px, 9vw, 92px); line-height: 0.95; letter-spacing: -0.045em; max-width: 10em; }
 .med .lede { margin: 24px 0 30px; max-width: 32em; }
 .news h2 { max-width: 12em; }
@@ -225,34 +231,46 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 -->
 <nav class="nav"><div class="wrap nav-in">
   <a class="wordmark" href="./"><img class="mark" src="brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
-  <div class="nav-links"><a class="t" href="#briefs">The Briefs</a><a class="t" href="circle/">The Circle</a><a class="t" href="rizq-code/">The Rizq Code</a><a class="t" href="riba-check/">Riba Check</a><a class="t" href="mediation/">Mediation</a><a class="t" href="ramadan/">Ramadan</a></div>
+  <div class="nav-links"><a class="t" href="#briefs">The Briefs</a><a class="t" href="family-book/">Family book</a><a class="t" href="circle/">The Circle</a><a class="t" href="rizq-code/">The Rizq Code</a><a class="t" href="mediation/">Mediation</a><a class="t" href="ramadan/">Ramadan</a></div>
   <div class="nav-right">
     <a class="btn btn-act btn-sm js-guide" href="guide/">Free guide</a>
-    <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="#briefs">The Briefs</a><a href="circle/">The Circle</a><a href="rizq-code/">The Rizq Code</a><a href="riba-check/">Riba Check</a><a href="mediation/">Mediation</a><a href="ramadan/">Ramadan</a></div></details>
+    <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="#briefs">The Briefs</a><a href="family-book/">Family book</a><a href="circle/">The Circle</a><a href="rizq-code/">The Rizq Code</a><a href="mediation/">Mediation</a><a href="ramadan/">Ramadan</a></div></details>
   </div>
 </div></nav>
 
 <header class="hero navy" id="top">
   <div class="wrap">
-    <h1><span>You earn halal.</span> So why is nothing left at the end of the month?</h1>
-    <p class="lede">It is rarely about how much you earn. The free guide shows the five places a halal income disappears, and how to find yours in 15 minutes.</p>
+    <h1><span>You know it matters.</span> Nobody showed you how.</h1>
+    <p class="lede">How to leave riba. How to hold your anger with your children. How to start your will, or call the brother you stopped speaking to. We take one hard thing at a time and give you the steps.</p>
     <div class="hero-actions">
       <a class="btn btn-act js-guide" href="guide/">Get the free guide</a>
       <a class="link" href="#briefs">Or see the Briefs</a>
     </div>
-    <p class="small">Free, no card needed. The Ummah Brief covers wealth, family, knowledge and unity, rooted in Quran and Sunnah.</p>
+    <p class="small">Free, no card needed. The guide starts with money, because that is where many homes feel it first. Rooted in Quran and Sunnah.</p>
   </div>
 </header>
 
 <section class="shelf-sec" id="briefs">
   <div class="wrap">
     <div class="shelf">
-      %(sleeves)s
+      <a class="sleeve" style="--c:#C92F3A;--t:#FFFFFF" href="briefs/riba-exit/" aria-label="The Riba Exit Brief"><span class="no">Brief 01 <span class="play" aria-hidden="true"></span></span><span class="ar" lang="ar" aria-hidden="true">ربا</span><span class="ti">Riba Exit</span></a>
+      <a class="sleeve js-pick" style="--c:#0F4C5C;--t:#FFFFFF" href="#waitlist" data-brief="The Anger Brief" data-promise="What to do in the moment before you say the thing you regret." aria-label="The Anger Brief, coming soon. Join the waiting list"><span class="no">Brief 02 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">حلم</span><span class="ti">Anger</span></a>
+      <a class="sleeve js-pick" style="--c:#2F7FD1;--t:#FFFFFF" href="#waitlist" data-brief="The Raising Children Brief" data-promise="Teach contentment, giving and good character at home." aria-label="The Raising Children Brief, coming soon. Join the waiting list"><span class="no">Brief 03 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">تربية</span><span class="ti">Raising Children</span></a>
+      <a class="sleeve js-pick" style="--c:#5B2A6E;--t:#FFFFFF" href="#waitlist" data-brief="The Wasiyyah Brief" data-promise="Get your Islamic will started this week." aria-label="The Wasiyyah Brief, coming soon. Join the waiting list"><span class="no">Brief 04 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">وصية</span><span class="ti">Wasiyyah</span></a>
+      <a class="sleeve js-pick" style="--c:#8CCBE6;--t:#0E1630" href="#waitlist" data-brief="The Worry Brief" data-promise="Steady steps for when you cannot stop worrying about provision." aria-label="The Worry Brief, coming soon. Join the waiting list"><span class="no">Brief 05 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">توكل</span><span class="ti">Worry</span></a>
+      <a class="sleeve js-pick" style="--c:#5F6F1E;--t:#FFFFFF" href="#waitlist" data-brief="The Family Ties Brief" data-promise="Take the first step back to a relative you no longer speak to." aria-label="The Family Ties Brief, coming soon. Join the waiting list"><span class="no">Brief 06 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">صلة</span><span class="ti">Family Ties</span></a>
+      <a class="sleeve js-pick" style="--c:#D9577B;--t:#FFFFFF" href="#waitlist" data-brief="The Marriage Money Brief" data-promise="Talk about money with your spouse without a fight." aria-label="The Marriage Money Brief, coming soon. Join the waiting list"><span class="no">Brief 07 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">زواج</span><span class="ti">Marriage Money</span></a>
+      <a class="sleeve js-pick" style="--c:#3B3F73;--t:#FFFFFF" href="#waitlist" data-brief="The Grief Brief" data-promise="What helps in the first weeks after losing someone you love." aria-label="The Grief Brief, coming soon. Join the waiting list"><span class="no">Brief 08 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">صبر</span><span class="ti">Grief</span></a>
+      <a class="sleeve js-pick" style="--c:#8A3B4A;--t:#FFFFFF" href="#waitlist" data-brief="The Parents Brief" data-promise="Care for ageing parents with kindness, and without losing yourself." aria-label="The Parents Brief, coming soon. Join the waiting list"><span class="no">Brief 09 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">بر</span><span class="ti">Parents</span></a>
+      <a class="sleeve js-pick" style="--c:#C9CED8;--t:#0E1630" href="#waitlist" data-brief="The Tongue Brief" data-promise="Seven days of leaving gossip and slander behind." aria-label="The Tongue Brief, coming soon. Join the waiting list"><span class="no">Brief 10 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">لسان</span><span class="ti">Tongue</span></a>
+      <a class="sleeve js-pick" style="--c:#F2B632;--t:#0E1630" href="#waitlist" data-brief="The Zakat Brief" data-promise="Work out your zakat correctly in one sitting." aria-label="The Zakat Brief, coming soon. Join the waiting list"><span class="no">Brief 11 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">زكاة</span><span class="ti">Zakat</span></a>
+      <a class="sleeve js-pick" style="--c:#17837C;--t:#FFFFFF" href="#waitlist" data-brief="The Halal Investing Brief" data-promise="Know what to check before you put money anywhere." aria-label="The Halal Investing Brief, coming soon. Join the waiting list"><span class="no">Brief 12 <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true">حلال</span><span class="ti">Halal Investing</span></a>
+      
     </div>
     <div class="briefs-intro">
       <div>
         <h2>One problem. One short audio. One evening of action.</h2>
-        <p class="lede">A Brief is an audio guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Each one costs $9.</p>
+        <p class="lede">A Brief is an audio guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Some are about money. Most are about the home and the heart. Each one costs $9, and a new one follows most months from April, insha'Allah.</p>
       </div>
       <div class="first-out" id="waitlist">
         <h3 id="wlTitle">First out: The Riba Exit Brief</h3>
@@ -278,7 +296,7 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 
 <section class="white">
   <div class="wrap">
-    <h2>The month, as it actually goes.</h2>
+    <h2>Start with the month, as it actually goes.</h2>
     <dl class="ledger">
       <div><dt>Day 1</dt><dd>The salary arrives.</dd></div>
       <div><dt>Day 21</dt><dd><mark class="hl">It is gone.</mark></dd></div>
@@ -289,14 +307,27 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
   </div>
 </section>
 
+<section class="fam" id="family">
+  <div class="wrap famg">
+    <a href="family-book/" class="famc"><img src="family-book/sample-cover.jpg" alt="Sample family book cover: Under the neem tree, the stories of Amina Begum" width="600" height="900"></a>
+    <div>
+      <h2>Keep their voice.</h2>
+      <p class="lede">Your mother answers ten questions by voice note, in her own language. We turn her answers into a printed book for her grandchildren, with her voice on every chapter.</p>
+      <div class="buy"><div class="price">$99</div><a class="btn btn-act" href="family-book/">See the family book</a></div>
+      <p class="small" style="margin-top:16px">Opening to ten families first. The book shown is a sample, and the family in it is made up.</p>
+    </div>
+  </div>
+</section>
+
 <section id="pillars">
   <div class="wrap">
     <h2>Wealth is where we start. It is not where we stop.</h2>
     <p class="lede">The Ummah Brief was built for the whole Muslim, not just the wallet.</p>
     <ul class="cover-list">
       <li><b>Wealth</b><span>Halal provision, income, and a way out of riba.</span><a class="link" href="rizq-code/">The Rizq Code</a></li>
-      <li><b>Family</b><span>Households with purpose, and children raised with values.</span><a class="link" href="#briefs">The Briefs</a></li>
-      <li><b>Knowledge</b><span>One short email every Friday. Always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
+      <li><b>Home</b><span>Marriage, children, parents, and the stories your family should keep.</span><a class="link" href="family-book/">The family book</a></li>
+      <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The Briefs</a></li>
+      <li><b>The ummah</b><span>What happened to Muslims around the world this week. Every Friday, always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
     </ul>
   </div>
@@ -335,10 +366,10 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
     <a class="sleeve circ-sleeve" style="--c:#0A5640;--t:#FFFFFF" href="circle/" aria-label="The Rizq Circle"><span class="no">Membership <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true" style="color:#FFD84D">حلقة</span><span class="ti">The Rizq Circle</span></a>
     <div>
       <h2>The Rizq Circle</h2>
-      <p class="lede">For the price of one Brief, every Brief. A money plan every month, an answer to your questions every month, and a circle of Muslim households working through it with you.</p>
+      <p class="lede">For the price of one Brief, every Brief. A new one most months, a four-week plan to put it into practice, and answers to your questions. Rizq is more than money: it is your children, your peace and your time too.</p>
       <ul>
         <li>Every Brief, and each new one as it comes out</li>
-        <li>One focus, one checklist and one short audio every month</li>
+        <li>One focus and one four-week checklist every month</li>
         <li>One membership covers your whole household</li>
       </ul>
       <div class="buy">
@@ -380,8 +411,8 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 
 <section class="news" id="newsletter">
   <div class="wrap">
-    <h2>One short email, every Friday.</h2>
-    <p class="lede">Wealth, family and faith. No noise, no filler, and always free.</p>
+    <h2>The Muslim world, in five minutes. Every Friday.</h2>
+    <p class="lede">Four stories, one piece of good news, one voice from the ground and one thing you can do. Checked, calm and always free.</p>
     <form class="row-form" data-ok="#nlOk" action="https://formspree.io/f/xnjyanyb" method="POST">
       <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
       <input type="hidden" name="source" value="homepage newsletter">
@@ -395,10 +426,10 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
   <div class="foot">
     <a class="wordmark" href="./"><img class="mark" src="brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="#briefs">The Briefs</a><a href="circle/">The Rizq Circle</a><a href="rizq-code/">The Rizq Code</a><a href="guide/">Free guide</a><a href="riba-check/">Riba Check</a><a href="ledger/">The Ledger</a><a href="mediation/">Mediation</a><a href="#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="ramadan/">The Ramadan Money Pack</a><a href="library/">The Library</a><a href="partners/">Become a partner</a><a href="sponsor/">Sponsor the newsletter</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms and refunds</a>
+      <a href="#briefs">The Briefs</a><a href="family-book/">The family book</a><a href="letters-first/">Letters first</a><a href="circle/">The Rizq Circle</a><a href="rizq-code/">The Rizq Code</a><a href="guide/">Free guide</a><a href="riba-check/">Riba Check</a><a href="ledger/">The Ledger</a><a href="ground/">Report from the ground</a><a href="mediation/">Mediation</a><a href="#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="ramadan/">The Ramadan Money Pack</a><a href="partners/">Become a partner</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms and refunds</a>
     </div>
   </div>
-  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice and it is not a fatwa.</p></div>
+  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn btn-act btn-block js-guide" href="guide/">Get the free guide</a></div>
 <script>
