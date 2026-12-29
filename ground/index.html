@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>From the ground: tell us about Muslim life where you are | The Ummah Brief</title>
-<meta name="description" content="Every Friday we share one short report from a Muslim somewhere in the world, in their own words. Tell us what life is like where you live.">
+<title>Tell the ummah: send us news from where you are | The Ummah Brief</title>
+<meta name="description" content="Send news from your country, good or hard. We check it, show you the final words, and share it with Muslims around the world on Friday.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0F1B3D">
-<meta property="og:title" content="From the ground: tell us about Muslim life where you are | The Ummah Brief">
-<meta property="og:description" content="Every Friday we share one short report from a Muslim somewhere in the world, in their own words. Tell us what life is like where you live.">
+<meta property="og:title" content="Tell the ummah: send us news from where you are | The Ummah Brief">
+<meta property="og:description" content="Send news from your country, good or hard. We check it, show you the final words, and share it with Muslims around the world on Friday.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ummahbrief.com/ground/">
 <meta property="og:image" content="https://ummahbrief.com/share.png">
@@ -152,15 +152,15 @@ footer { padding-bottom: 46px; }
   <a class="wordmark" href="../"><img class="mark" src="../brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
   <div class="nav-links"><a class="t" href="../30-mornings/">The 30 mornings</a><a class="t" href="../#briefs">Audio Briefs</a><a class="t" href="../guide/">Free guide</a><a class="t" href="../mediation/">Mediation</a></div>
   <div class="nav-right">
-    <a class="btn btn-act btn-sm" href="#send">Report</a>
+    <a class="btn btn-act btn-sm" href="#send">Send news</a>
     <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="../30-mornings/">The 30 mornings</a><a href="../#briefs">Audio Briefs</a><a href="../guide/">Free guide</a><a href="../mediation/">Mediation</a></div></details>
   </div>
 </div></nav>
 
 <header class="hero navy" id="top">
   <div class="wrap">
-    <h1>From the ground.</h1>
-    <p class="lede">The news says what happened. You can say what it is like. In the Friday email we share reports from a Muslim somewhere in the world, in their own words.</p>
+    <h1>What should the ummah know?</h1>
+    <p class="lede">You see things where you live that never reach the news. Send them here. We check them, and on Friday Muslims in other countries read them.</p>
   </div>
 </header>
 
@@ -168,17 +168,25 @@ footer { padding-bottom: 46px; }
   <div class="wrap">
     <h2>How it works.</h2>
     <ol class="how">
-      <li><div><b>You tell us about life where you are</b><span>Good news counts too. A few honest lines are enough, in any language.</span></div></li>
+      <li><div><b>You tell us what is happening</b><span>Something good, something hard, or a link you think more of us should see. A few honest lines are enough, in any language.</span></div></li>
       <li><div><b>We check it and write back</b><span>We may shorten it. You see the final words before anyone else does.</span></div></li>
       <li><div><b>We share it on a Friday</b><span>With the name you choose and your country. Nothing else about you.</span></div></li>
     </ol>
   </div>
 </section>
 
+<section class="navy" id="network">
+  <div class="wrap">
+    <h2>Be the one who tells us about your country.</h2>
+    <p class="lede">We are looking for one trusted reader in every country. Once a month, you send a few lines on what life is like there, and sometimes we ask you whether a story is true. You do not need to be a journalist. You need to be honest and careful.</p>
+    <p class="small" style="margin-top:18px">It is voluntary, and you can stop whenever you like. We use only the name you choose. Tick the box in the form if this could be you.</p>
+  </div>
+</section>
+
 <section class="white" id="send">
   <div class="wrap">
-    <h2>Send your report.</h2>
-    <p class="lede">Your safety comes first. If writing to us could put you or anyone else in danger, please do not send it.</p>
+    <h2>Send it to us.</h2>
+    <p class="lede">Your safety comes first. This is an ordinary web form, not a secret one. If writing to us could put you or anyone else in danger, please do not send it.</p>
     <div class="form-card">
       <form data-ok="#grOk" action="https://formspree.io/f/xnjyanyb" method="POST">
         <input type="hidden" name="source" value="From the ground">
@@ -188,14 +196,16 @@ footer { padding-bottom: 46px; }
           <div class="field"><label for="g-country">Country</label><p class="tip">Leave out your town and street.</p><input id="g-country" type="text" name="country" autocomplete="country-name" required></div>
         </div>
         <div class="field"><label for="g-what">What is happening where you are?</label><textarea id="g-what" name="report" required></textarea></div>
+        <div class="field"><label for="g-link">A link, if there is one (optional)</label><input id="g-link" type="url" name="link" inputmode="url" placeholder="https://"></div>
         <div class="field"><label for="g-seen">How do you know?</label><select id="g-seen" name="how_known" required><option value="">Choose</option><option>I live it or saw it myself</option><option>Family or friends told me</option><option>I read or heard about it</option></select></div>
         <div class="field"><label for="g-wish">What do you wish other Muslims knew? (optional)</label><input id="g-wish" type="text" name="wish"></div>
-        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>You may share this in the Friday email and on Instagram, with only the name I chose and my country.</span></label>
+        <label class="check"><input type="checkbox" name="correspondent" value="yes"><span>I would like to write to you regularly from my country. (Optional)</span></label>
+        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>Once I have agreed the final words, you may share them in the email and on Instagram, with only the name I chose and my country.</span></label>
         <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 or older, and I have not included details that could identify or endanger anyone.</span></label>
-        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my report</button>
+        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my news</button>
         <p class="small" style="margin-top:14px">We cannot use every report, and we cannot arrange help or money. If you are in danger, contact local emergency services or an aid organisation near you. See our <a href="../privacy/">privacy notice</a>.</p>
       </form>
-      <div class="ok" id="grOk" role="status">Your report has been received. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
+      <div class="ok" id="grOk" role="status">We have it. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
     </div>
   </div>
 </section>
@@ -203,7 +213,7 @@ footer { padding-bottom: 46px; }
   <div class="foot">
     <a class="wordmark" href="../"><img class="mark" src="../brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="../#newsletter">Newsletter</a><a href="../30-mornings/">The 30 mornings</a><a href="../30-mornings/voices/">Share your morning</a><a href="../ground/">Report from the ground</a><a href="../#briefs">Audio Briefs</a><a href="../rizq-code/">The Rizq Code</a><a href="../guide/">Free guide</a><a href="../riba-check/">Riba Check</a><a href="../ledger/">The Ledger</a><a href="../mediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms and refunds</a>
+      <a href="../#newsletter">Newsletter</a><a href="../30-mornings/">The 30 mornings</a><a href="../30-mornings/voices/">Share your morning</a><a href="../ground/">Send us news</a><a href="../#briefs">Audio Briefs</a><a href="../rizq-code/">The Rizq Code</a><a href="../guide/">Free guide</a><a href="../riba-check/">Riba Check</a><a href="../ledger/">The Ledger</a><a href="../mediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms and refunds</a>
     </div>
   </div>
   <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2027 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
