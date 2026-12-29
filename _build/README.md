@@ -81,3 +81,11 @@ Running `gen.py` overwrites the generated pages, so any quick edit made by hand 
 All forms currently post to Formspree. Signups are told apart by their `source` label:
 "homepage newsletter", "Free guide: Where did it go?", "Riba Check", "Ledger story", and the Brief waiting lists.
 The mediation form uses its own Formspree form.
+
+## Version 14 (29 December 2026): newsletter first
+
+- `/30-mornings/`, `/30-mornings/welcome/` and `/30-mornings/voices/` are made by `gen.py`.
+- `NEWSLETTER_EMBED` holds the beehiiv form for every page. While it is empty, forms go to Formspree, which stops at 50 a month on the free plan.
+- `JOURNAL_URL` and `REFERRAL_URL` switch on the free children's journal and the invitation link on the welcome page.
+- `RAMADAN_SEASON` opens the Ramadan pack (25 January to Eid).
+- `PARKED_ON` brings back the family book, Letters first, the Circle and partners. Their pages are finished in branch `wider-topics`.

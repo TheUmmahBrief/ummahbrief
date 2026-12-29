@@ -19,6 +19,7 @@
 <style>
 @font-face { font-family: 'Bricolage Grotesque'; src: url('../../fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: 'Newsreader'; src: url('../../fonts/newsreader.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Amiri Words'; src: url('../../fonts/amiri-words.woff2') format('woff2'); font-display: block; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --navy: #0F1B3D; --deep: #0A1330; --chalk: #F3F5F8; --white: #FFFFFF;
@@ -83,7 +84,9 @@ section { padding: 76px 0; }
 @media (max-width: 820px) { .nav-links a.t { display: none; } .menu { display: block; } }
 
 /* forms */
-.row-form { display: flex; gap: 10px; max-width: 540px; }
+.row-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 540px; }
+.row-form .tick { flex-basis: 100%; display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 16.5px; line-height: 1.4; margin-top: 4px; cursor: pointer; }
+.row-form .tick input { width: 20px; height: 20px; margin-top: 2px; accent-color: #F26B21; }
 .row-form input[type=email] { flex: 1; min-width: 0; font-family: var(--display); font-size: 17px; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; }
 .navy .row-form input[type=email] { border-color: var(--white); }
 .row-form input:focus { outline: 3px solid var(--action); outline-offset: 2px; }
@@ -93,6 +96,7 @@ section { padding: 76px 0; }
 /* sleeves: the square covers of the Briefs */
 .sleeve { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1; border-radius: 6px; padding: 16px; text-decoration: none; background: var(--c); color: var(--t); box-shadow: 0 14px 30px rgba(4,9,26,0.28); }
 .sleeve .no { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.02em; opacity: 0.92; display: flex; justify-content: space-between; align-items: center; }
+.sleeve .ar { position: absolute; right: 16px; top: 36px; font-family: 'Amiri Words', serif; font-size: clamp(30px, 3.1vw, 42px); line-height: 1.25; direction: rtl; }
 .sleeve .ti { font-family: var(--display); font-weight: 800; font-size: clamp(21px, 2.3vw, 27px); line-height: 0.98; letter-spacing: -0.035em; }
 .sleeve .play { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; position: relative; }
 .sleeve .soon { font-size: 12px; font-weight: 700; border: 1.5px solid currentColor; border-radius: 40px; padding: 1px 9px; }
@@ -126,8 +130,9 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 .hero .facts { font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--white); margin-bottom: 26px; }
 .hero .sleeve { transform: rotate(3deg); }
 .hero .sleeve .ti { font-size: 42px; }
+.hero .sleeve .ar { font-size: 88px; right: 26px; top: 54px; }
 .hero .small { margin-top: 14px; }
-@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } .hero-grid .sleeve { order: -1; width: 150px; padding: 12px; } .hero .sleeve .ti { font-size: 23px; } .hero .btn { display: block; width: 100%; } }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } .hero-grid .sleeve { order: -1; width: 150px; padding: 12px; } .hero .sleeve .ti { font-size: 23px; } .hero .sleeve .ar { font-size: 44px; right: 12px; top: 34px; } .hero .btn { display: block; width: 100%; } }
 .pull { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5.4vw, 46px); letter-spacing: -0.035em; line-height: 1.04; max-width: 18em; margin: 30px 0; }
 .pull mark { color: inherit; padding: 0 0.14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .rows { border-top: 3px solid var(--ink); margin-top: 30px; max-width: 820px; }
@@ -163,10 +168,10 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
 -->
 <nav class="nav"><div class="wrap nav-in">
   <a class="wordmark" href="../../"><img class="mark" src="../../brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
-  <div class="nav-links"><a class="t" href="../../#briefs">The Briefs</a><a class="t" href="../../rizq-code/">The Rizq Code</a><a class="t" href="../../riba-check/">Riba Check</a><a class="t" href="../../mediation/">Mediation</a><a class="t" href="../../#newsletter">Newsletter</a></div>
+  <div class="nav-links"><a class="t" href="../../30-mornings/">The 30 mornings</a><a class="t" href="../../#briefs">Audio Briefs</a><a class="t" href="../../guide/">Free guide</a><a class="t" href="../../mediation/">Mediation</a></div>
   <div class="nav-right">
     <a class="btn btn-act btn-sm js-nav-cta" href="#get">Join the list</a>
-    <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="../../#briefs">The Briefs</a><a href="../../rizq-code/">The Rizq Code</a><a href="../../riba-check/">Riba Check</a><a href="../../mediation/">Mediation</a><a href="../../#newsletter">Newsletter</a></div></details>
+    <details class="menu"><summary>Menu</summary><div class="menu-list"><a href="../../30-mornings/">The 30 mornings</a><a href="../../#briefs">Audio Briefs</a><a href="../../guide/">Free guide</a><a href="../../mediation/">Mediation</a></div></details>
   </div>
 </div></nav>
 
@@ -190,7 +195,7 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
         <p class="small">One payment. Instant access. Pay securely with PayPal.</p>
       </div>
     </div>
-    <div class="sleeve" style="--c:#C92F3A;--t:#FFFFFF" aria-hidden="true"><span class="no">Brief 01 <span class="play"></span></span><span class="ti">Riba Exit Brief</span></div>
+    <div class="sleeve" style="--c:#C92F3A;--t:#FFFFFF" aria-hidden="true"><span class="no">Brief 01 <span class="play"></span></span><span class="ar" lang="ar">ربا</span><span class="ti">Riba Exit Brief</span></div>
   </div>
 </header>
 
@@ -279,10 +284,10 @@ footer { background: var(--deep); color: var(--on-navy-dim); padding: 46px 0 104
   <div class="foot">
     <a class="wordmark" href="../../"><img class="mark" src="../../brand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="../../#briefs">The Briefs</a><a href="../../rizq-code/">The Rizq Code</a><a href="../../guide/">Free guide</a><a href="../../riba-check/">Riba Check</a><a href="../../ledger/">The Ledger</a><a href="../../mediation/">Mediation</a><a href="../../#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms and refunds</a>
+      <a href="../../#newsletter">Newsletter</a><a href="../../30-mornings/">The 30 mornings</a><a href="../../30-mornings/voices/">Share your morning</a><a href="../../ground/">Report from the ground</a><a href="../../#briefs">Audio Briefs</a><a href="../../rizq-code/">The Rizq Code</a><a href="../../guide/">Free guide</a><a href="../../riba-check/">Riba Check</a><a href="../../ledger/">The Ledger</a><a href="../../mediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="mailto:salaam@ummahbrief.com">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms and refunds</a>
     </div>
   </div>
-  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice and it is not a fatwa.</p></div>
+  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2027 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn btn-act btn-block js-sticky" href="#get">Join the waiting list</a></div>
 <script>
@@ -315,6 +320,7 @@ document.querySelectorAll('form[data-ok]').forEach(function (form) {
     try {
       var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (res.ok) {
+        try { localStorage.setItem('ub_on_list', '1'); } catch (x) {}
         if (form.dataset.next) { window.location.href = form.dataset.next; return; }
         form.style.display = 'none'; document.querySelector(form.dataset.ok).style.display = 'block'; return;
       }

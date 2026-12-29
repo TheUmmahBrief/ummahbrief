@@ -4,7 +4,19 @@ import os, sys
 SITE = sys.argv[1]
 
 # EDIT POINT: True from early January to Eid al-Fitr. Shows the Ramadan Money Pack in the menu and on the homepage.
-RAMADAN_SEASON = True
+# Version 14: the pack opens Monday 25 January 2027. Turn this on that day, and off at Eid.
+RAMADAN_SEASON = False
+# Version 14: the newsletter and the Briefs come first. These pages are finished but parked, so they are not written
+# and nothing links to them: the family book, Letters first, the Circle and partners. True brings them all back.
+PARKED_ON = False
+PARKED = ("family-book/index.html", "letters-first/index.html", "circle/index.html", "partners/index.html")
+# THE NEWSLETTER FORM. Paste the embed code from beehiiv (Audience, Subscribe forms) between the quotes.
+# While it is empty, sign-ups go to Formspree, which stops at 50 a month on its free plan. Set this before any push.
+NEWSLETTER_EMBED = """"""
+# The public address of a reader's own invitation link page in beehiiv, once the referral programme is on. Empty hides it.
+REFERRAL_URL = ""
+# The free children's Giving Journal (PDF). Empty until the scholar has checked it. Then "../../30-mornings/giving-journal.pdf".
+JOURNAL_URL = ""
 # The tick box on the free guide and Riba Check forms. A tick arrives in Formspree (later Systeme) as notify = this name,
 # which puts the person on that offer's waiting list (journey E). Change it when the next Brief is the one coming.
 TICK_OFFER = "the Riba Exit Brief"
@@ -172,7 +184,11 @@ def head(root, title, desc, url, extra_css):
 
 
 def nav(root, cta_html):
-    links = [("The Briefs", root + "#briefs"), ("Family book", root + "family-book/"), ("The Circle", root + "circle/"), ("The Rizq Code", root + "rizq-code/"), ("Mediation", root + "mediation/")] + ([("Ramadan", root + "ramadan/")] if RAMADAN_SEASON else [("Newsletter", root + "#newsletter")])
+    links = [("The 30 mornings", root + "30-mornings/"), ("Audio Briefs", root + "#briefs"), ("Free guide", root + "guide/"), ("Mediation", root + "mediation/")]
+    if PARKED_ON:
+        links += [("Family book", root + "family-book/"), ("The Circle", root + "circle/")]
+    if RAMADAN_SEASON:
+        links.insert(2, ("Ramadan pack", root + "ramadan/"))
     t = "".join('<a class="t" href="%s">%s</a>' % (h, n) for n, h in links)
     m = "".join('<a href="%s">%s</a>' % (h, n) for n, h in links)
     return """<nav class="nav"><div class="wrap nav-in">
@@ -191,12 +207,14 @@ def footer(root):
   <div class="foot">
     <a class="wordmark" href="%(home)s"><img class="mark" src="%(r)sbrand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="%(r)s#briefs">The Briefs</a><a href="%(r)sfamily-book/">The family book</a><a href="%(r)sletters-first/">Letters first</a><a href="%(r)scircle/">The Rizq Circle</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)smediation/">Mediation</a><a href="%(r)s#newsletter">Newsletter</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a><a href="%(r)sramadan/">The Ramadan Money Pack</a>%(lib)s<a href="%(r)spartners/">Become a partner</a>%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
+      <a href="%(r)s#newsletter">Newsletter</a><a href="%(r)s30-mornings/">The 30 mornings</a><a href="%(r)s30-mornings/voices/">Share your morning</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)s#briefs">Audio Briefs</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a>%(pack)s%(parked)s%(lib)s%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
     </div>
   </div>
-  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2026 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
+  <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2027 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
 </div></footer>
 """ % {"r": root, "home": root or "./",
+       "pack": '<a href="%sramadan/">The Ramadan Money Pack</a>' % root if RAMADAN_SEASON else "",
+       "parked": ('<a href="%sfamily-book/">The family book</a><a href="%sletters-first/">Letters first</a><a href="%scircle/">The Rizq Circle</a><a href="%spartners/">Become a partner</a>' % (root, root, root, root)) if PARKED_ON else "",
        "lib": '<a href="%slibrary/">The Library</a>' % root if LIBRARY_ON else "",
        "spon": '<a href="%ssponsor/">Sponsor the newsletter</a>' % root if SPONSOR_ON else ""}
 
@@ -249,11 +267,60 @@ def sticky_js(hide_at):
 """ % hide_at
 
 
+def news_form(root, where, light=False):
+    """The one newsletter form. Every page uses it, so the beehiiv embed is pasted once, at the top of this file."""
+    if NEWSLETTER_EMBED.strip():
+        return '<div class="embed">%s</div>' % NEWSLETTER_EMBED
+    return """<form class="row-form" data-ok="#ok-%(w)s" data-next="%(r)s30-mornings/welcome/" action="https://formspree.io/f/xnjyanyb" method="POST">
+      <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+      <input type="hidden" name="source" value="newsletter (%(w)s)">
+      <button class="btn btn-act" type="submit">Join free</button>
+    </form>
+    <div class="ok" id="ok-%(w)s" role="status">You are in. Look out for us on Friday, insha'Allah.</div>""" % {"w": where, "r": root}
+
+
 def write(path, html):
+    if (path in PARKED and not PARKED_ON) or (path == "ramadan/index.html" and not RAMADAN_SEASON):
+        return
     full = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(html)
 
+
+# ───────────────────────── THE 30 MORNINGS (shared parts) ─────────────────────────
+# Keep this list the same as the calendar in the plan. A place may change when a better voice arrives.
+MORNINGS = ["Cape Town", "Cairo", "Al-Nuba", "Istanbul", "Kuala Lumpur", "Srinagar", "Sarajevo", "Inuvik", "Fes", "Makkah",
+            "Kano", "Dhaka", "Dakar", "London", "Samarkand", "Damascus", "Chicago", "Zanzibar", "Banda Aceh", "Gaza",
+            "Madinah", "Lahore", "Sydney", "Harar", "São Paulo", "Malappuram", "Hargeisa", "A first Ramadan", "Jerusalem", "Your city"]
+SKY = ["#22305F", "#2B3767", "#37406F", "#454A76", "#56557C", "#6A6080", "#806B82", "#A5838B", "#B0837D", "#C78F76",
+       "#DB9C6E", "#EAAA67", "#F4B963", "#FAC965", "#FED96C"]
+
+
+def morning_grid():
+    out = ""
+    for i, place in enumerate(MORNINGS):
+        c = SKY[i // 2]
+        out += '<li style="--s:%s;--i:%s"><b>%d</b><span>%s</span></li>' % (c, "#FFFFFF" if i < 14 else "#0E1630", i + 1, place)
+    return '<ol class="sky" aria-label="The thirty places">%s</ol>' % out
+
+
+MORNING_CSS = """
+.sky { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-radius: 16px; overflow: hidden; margin-top: 34px; }
+.sky li { background: var(--s); color: var(--i); padding: 14px 14px 16px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--display); }
+.sky b { font-weight: 800; font-size: 26px; letter-spacing: -0.04em; line-height: 1; }
+.sky span { font-weight: 600; font-size: 15.5px; line-height: 1.15; }
+@media (max-width: 760px) { .sky { grid-template-columns: repeat(3, 1fr); } .sky li { min-height: 78px; padding: 11px 11px 12px; } .sky b { font-size: 21px; } .sky span { font-size: 14px; } }
+.embed { max-width: 560px; }
+"""
+MORNINGS_HOME = """<section class="white" id="mornings">
+  <div class="wrap">
+    <h2>Thirty mornings. One ummah.</h2>
+    <p class="lede">This Ramadan, wake up in a different place every day. A short story, one dua, and one question for your table at iftar. Thirty mornings, free.</p>
+    %s
+    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;max-width:none"><a class="btn btn-act" href="30-mornings/">See the 30 mornings</a><a class="link" href="30-mornings/voices/">Or tell us about yours</a></p>
+  </div>
+</section>
+""" % morning_grid()
 
 # ───────────────────────── HOMEPAGE ─────────────────────────
 home_css = """
@@ -266,8 +333,13 @@ home_css = """
 .hero .link { color: var(--white); }
 .hero .small { margin-top: 22px; }
 
-.shelf-sec { padding: 0 0 76px; }
-.shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: -118px; }
+.shelf-sec { padding: 76px 0; }
+.shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 34px; }
+.hero.home { padding: 60px 0 72px; }
+.hero.home h1 { font-size: clamp(44px, 9.4vw, 98px); max-width: 9.4em; }
+.hero.home .row-form input[type=email] { padding: 17px 18px; }
+.briefs-top { max-width: 780px; }
+.big3 { font-size: clamp(25px, 4vw, 34px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 14px; }
 .shelf .sleeve { transition: transform .18s ease; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
 .shelf .sleeve:nth-child(2) { animation-delay: .06s; } .shelf .sleeve:nth-child(3) { animation-delay: .12s; }
 .shelf .sleeve:nth-child(4) { animation-delay: .18s; } .shelf .sleeve:nth-child(5) { animation-delay: .24s; } .shelf .sleeve:nth-child(6) { animation-delay: .30s; }
@@ -371,7 +443,6 @@ RAMADAN_HOME = """
       <div class="sleeve s1" style="--c:#C92F3A;--t:#FFFFFF"><span class="no">Brief 01</span><span class="ar" lang="ar">ربا</span><span class="ti">Riba Exit</span></div>
       <div class="sleeve s2" style="--c:#EDE3D1;--t:#0E1630"><span class="no">Planner</span><span class="ar" lang="ar">زاد</span><span class="ti">Ramadan Money Planner</span></div>
       <div class="sleeve s3" style="--c:#1D3FCB;--t:#FFFFFF"><span class="no">Framework</span><span class="ar" lang="ar" style="color:#FFD84D">رزق</span><span class="ti">The Rizq Code</span></div>
-      <div class="sleeve s4" style="--c:#0A5640;--t:#FFFFFF"><span class="no">1 month</span><span class="ar" lang="ar" style="color:#FFD84D">حلقة</span><span class="ti">The Rizq Circle</span></div>
     </div>
     <div>
       <span class="season" lang="ar" aria-hidden="true">رمضان</span>
@@ -381,21 +452,20 @@ RAMADAN_HOME = """
         <li>The Rizq Code, with its three tools</li>
         <li>The Riba Exit Brief, audio and action sheet</li>
         <li>The Ramadan Money Planner, to print or fill in</li>
-        <li>Your first month of The Rizq Circle, free, from 22 March</li>
       </ul>
       <div class="buy">
-        <div class="price">$49</div>
+        <div class="price">$39</div>
         <a class="btn btn-act" href="ramadan/">See the pack</a>
       </div>
-      <p class="small" style="margin-top:16px">The Rizq Code alone is $39. The pack is available until Eid al-Fitr.</p>
+      <p class="small" style="margin-top:16px">The Rizq Code costs $39 on its own. Until Eid al-Fitr, the Brief and the planner come with it.</p>
     </div>
   </div>
 </section>
 """
 
-home = head("", "The Ummah Brief | Practical help for wealth, family and faith at home",
-            "Short audio guides for the parts of deen that are hard at home: leaving riba, holding your anger, writing your will, mending family ties. Start with a free guide.",
-            "https://ummahbrief.com/", home_css)
+home = head("", "The Ummah Brief | Know your ummah. Strengthen your home.",
+            "The free email that brings the ummah to your table. Every Friday, and every morning of Ramadan: thirty mornings, thirty places, one ummah.",
+            "https://ummahbrief.com/", home_css + MORNING_CSS)
 home += """
 <!--
   EDIT POINTS (all at the bottom of this file)
@@ -404,29 +474,29 @@ home += """
   The forms post to Formspree for now. Replace the form actions when email moves to Systeme.
 -->
 """
-home += nav("", '<a class="btn btn-act btn-sm js-guide" href="guide/">Free guide</a>')
+home += nav("", '<a class="btn btn-act btn-sm" href="#newsletter">Join free</a>')
 home += """
-<header class="hero navy" id="top">
+<header class="hero home navy" id="top">
   <div class="wrap">
-    <h1><span>You know it matters.</span> Nobody showed you how.</h1>
-    <p class="lede">How to leave riba. How to hold your anger with your children. How to start your will, or call the brother you stopped speaking to. We take one hard thing at a time and give you the steps.</p>
-    <div class="hero-actions">
-      <a class="btn btn-act js-guide" href="guide/">Get the free guide</a>
-      <a class="link" href="#briefs">Or see the Briefs</a>
-    </div>
-    <p class="small">Free, no card needed. The guide starts with money, because that is where many homes feel it first. Rooted in Quran and Sunnah.</p>
+    <h1>Two billion of us. How many do you know?</h1>
+    <p class="lede">The Ummah Brief is a free email that brings the ummah to your table: how Muslims live, pray, struggle and help each other, one place at a time. Every Friday, and every morning of Ramadan.</p>
+    %(form_top)s
+    <p class="small">Five minutes. Always free. Unsubscribe anytime.</p>
   </div>
 </header>
 
+%(mornings)s
+
 <section class="shelf-sec" id="briefs">
   <div class="wrap">
+    <div class="briefs-top"><h2>When you want to go deeper.</h2><p class="lede">The email is free, and it asks the questions. An audio Brief takes one hard thing at home and gives you the steps.</p></div>
     <div class="shelf">
       %(sleeves)s
     </div>
     <div class="briefs-intro">
       <div>
-        <h2>One problem. One short audio. One evening of action.</h2>
-        <p class="lede">A Brief is an audio guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Some are about money. Most are about the home and the heart. Each one costs $9, and a new one follows most months from April, insha'Allah.</p>
+        <h3 class="big3">One problem. One short audio. One evening of action.</h3>
+        <p class="lede">An audio Brief is a guide you can finish on a commute, with a one-page action sheet that tells you exactly what to do next. Some are about money. Most are about the home and the heart. Each one costs $9, and a new one follows most months from April, insha'Allah.</p>
       </div>
       <div class="first-out" id="waitlist">
         <h3 id="wlTitle">First out: The Riba Exit Brief</h3>
@@ -463,73 +533,21 @@ home += """
   </div>
 </section>
 
-<section class="fam" id="family">
-  <div class="wrap famg">
-    <a href="family-book/" class="famc"><img src="family-book/sample-cover.jpg" alt="Sample family book cover: Under the neem tree, the stories of Amina Begum" width="600" height="900"></a>
-    <div>
-      <h2>Keep their voice.</h2>
-      <p class="lede">Your mother answers ten questions by voice note, in her own language. We turn her answers into a printed book for her grandchildren, with her voice on every chapter.</p>
-      <div class="buy"><div class="price">$99</div><a class="btn btn-act" href="family-book/">See the family book</a></div>
-      <p class="small" style="margin-top:16px">Opening to ten families first. The book shown is a sample, and the family in it is made up.</p>
-    </div>
-  </div>
-</section>
-
 <section id="pillars">
   <div class="wrap">
-    <h2>Wealth is where we start. It is not where we stop.</h2>
-    <p class="lede">The Ummah Brief was built for the whole Muslim, not just the wallet.</p>
+    <h2>One ummah starts in one home.</h2>
+    <p class="lede">Knowing each other is the first step. Looking after what is in our own hands is the second.</p>
     <ul class="cover-list">
-      <li><b>Wealth</b><span>Halal provision, income, and a way out of riba.</span><a class="link" href="rizq-code/">The Rizq Code</a></li>
-      <li><b>Home</b><span>Marriage, children, parents, and the stories your family should keep.</span><a class="link" href="family-book/">The family book</a></li>
-      <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The Briefs</a></li>
-      <li><b>The ummah</b><span>What happened to Muslims around the world this week. Every Friday, always free.</span><a class="link" href="#newsletter">Subscribe</a></li>
+      <li><b>Wealth</b><span>Halal provision, and a way out of riba.</span><a class="link" href="guide/">The free guide</a></li>
+      <li><b>Home</b><span>Marriage, children, parents and the ties that need mending.</span><a class="link" href="#briefs">The audio Briefs</a></li>
+      <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The audio Briefs</a></li>
+      <li><b>The ummah</b><span>How Muslims live around the world. Every Friday, always free.</span><a class="link" href="#newsletter">Join</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
     </ul>
   </div>
 </section>
 
 """ + (RAMADAN_HOME if RAMADAN_SEASON else "") + """
-<section class="emerald" id="circle">
-  <div class="wrap circ">
-    <a class="sleeve circ-sleeve" style="--c:#0A5640;--t:#FFFFFF" href="circle/" aria-label="The Rizq Circle"><span class="no">Membership <span class="soon">Soon</span></span><span class="ar" lang="ar" aria-hidden="true" style="color:#FFD84D">حلقة</span><span class="ti">The Rizq Circle</span></a>
-    <div>
-      <h2>The Rizq Circle</h2>
-      <p class="lede">For the price of one Brief, every Brief. A new one most months, a four-week plan to put it into practice, and answers to your questions. Rizq is more than money: it is your children, your peace and your time too.</p>
-      <ul>
-        <li>Every Brief, and each new one as it comes out</li>
-        <li>One focus and one four-week checklist every month</li>
-        <li>One membership covers your whole household</li>
-      </ul>
-      <div class="buy">
-        <div class="price">$9<span class="per">/month</span></div>
-        <a class="btn btn-act" href="circle/">See the Circle</a>
-      </div>
-      <p class="small" style="margin-top:16px">Or $79 a year, with The Rizq Code included. Cancel anytime. Opening soon: join the waiting list.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cobalt" id="product">
-  <div class="wrap rc">
-    <img src="rizq-code/rizq-code-cover.png" alt="The Rizq Code framework with its three companion tools" width="742" height="728">
-    <div>
-      <h2>The Rizq Code</h2>
-      <p class="lede">The halal wealth strategy Muslim families were never taught. A 60-page framework built on Qur'an and Sunnah, with three tools to put it to work.</p>
-      <ul>
-        <li>The Law of Rizq: how provision flows in Islam</li>
-        <li>Ten halal income pathways, and how to find yours</li>
-        <li>A 30-day action plan, an audit checklist and a workbook</li>
-      </ul>
-      <div class="buy">
-        <div class="price">$39</div>
-        <a class="btn btn-act" href="rizq-code/">See what is inside</a>
-      </div>
-      <p class="small" style="margin-top:16px">One payment. Instant access. Money back within 30 days if it does not help.</p>
-    </div>
-  </div>
-</section>
-
 <section class="navy med" id="revival">
   <div class="wrap">
     <h2>The Ummah cannot rise divided.</h2>
@@ -540,20 +558,15 @@ home += """
 
 <section class="news" id="newsletter">
   <div class="wrap">
-    <h2>The Muslim world, in five minutes. Every Friday.</h2>
-    <p class="lede">Four stories, one piece of good news, one voice from the ground and one thing you can do. Checked, calm and always free.</p>
-    <form class="row-form" data-ok="#nlOk" action="https://formspree.io/f/xnjyanyb" method="POST">
-      <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
-      <input type="hidden" name="source" value="homepage newsletter">
-      <button class="btn btn-act" type="submit">Subscribe free</button>
-    </form>
-    <div class="ok" id="nlOk" role="status">You are subscribed. Look out for us on Friday, insha'Allah.</div>
+    <h2>Come and sit with your ummah.</h2>
+    <p class="lede">One email. Real places, real people, one thing you can do. Checked, calm and always free.</p>
+    %(form_end)s
     <p class="small">Unsubscribe anytime. Here is our <a href="privacy/">privacy notice</a>.</p>
   </div>
 </section>
-""" % {"sleeves": sleeves}
+""" % {"sleeves": sleeves, "form_end": news_form("", "home-end")}
 home += footer("")
-home += """<div class="sticky" id="sticky"><a class="btn btn-act btn-block js-guide" href="guide/">Get the free guide</a></div>
+home += """<div class="sticky" id="sticky"><a class="btn btn-act btn-block" href="#newsletter">Join free</a></div>
 <script>
 var GUIDE_URL = 'guide/';
 var BRIEF_ON_SALE = false;
@@ -590,7 +603,7 @@ document.querySelectorAll('.js-pick').forEach(function (a) {
 </body>
 </html>
 """ % (sticky_js("#newsletter"), FORM_JS)
-home = home.replace("%(sleeves)s", sleeves)  # the season block splits the template, so fill the shelf here
+home = home.replace("%(sleeves)s", sleeves).replace("%(form_top)s", news_form("", "home-top")).replace("%(mornings)s", MORNINGS_HOME)  # the season block splits the template, so fill the shelf here
 assert "%(" not in home and "%%" not in home
 write("index.html", home)
 
@@ -886,9 +899,7 @@ privacy = """
 <li><strong>A note on your device:</strong> when you sign up, your browser remembers one setting saying so, so the Riba Check does not ask for your email again. It holds no name, email or figures, and you can clear it by clearing your browser's site data.</li>
 <li><strong>The Ledger:</strong> the story you submit and your email address. Stories are only ever published with identifying details removed.</li>
 <li><strong>From the ground:</strong> your report, your email address and country, and the name you choose. We publish only the report, that name and the country, and only after you have seen the final words. We delete reports we do not use within six months.</li>
-<li><strong>The family book:</strong> the storyteller's voice recordings, the written stories, any photos you send, and names and delivery details. We use them only to make your book. We ask the storyteller to agree in their own recording. We never publish or share a story unless they give separate, clear permission.</li>
-<li><strong>My Ramadan Book:</strong> a parent sends their child's voice notes to us. We do not contact children, and we delete the recordings within 90 days of the book being finished, or sooner if you ask.</li>
-<li><strong>Letters first:</strong> a parent's email address, and the answers they choose to give. In the demo, recordings stay on your device and disappear when the page closes.</li>
+<li><strong>Your morning (the 30 mornings):</strong> what you tell us, your email address, your city and country, and the name you choose. We publish only the words you approve, that name and the place. We delete what we do not use within six months.</li>
 <li><strong>Messages:</strong> whatever you send us by email or WhatsApp.</li>
 </ul>
 <h2>How we use it</h2>
@@ -901,7 +912,7 @@ privacy = """
 <h2>Mediation requests</h2>
 <p>What you share in a mediation request is treated as confidential. It is read only for the purpose of responding to you, it is never used for marketing, and it is never published.</p>
 <h2>Services we use</h2>
-<p>We use trusted providers to run the site and deliver email, and they process your information on our behalf: Formspree (forms), Beehiiv and Systeme.io (email and checkout), PayPal (payments), GitHub Pages and Netlify (hosting), WhatsApp (family book messages), AI tools that write down and translate recordings, and a printing company (family books). Some of them store data outside your country.</p>
+<p>We use trusted providers to run the site and deliver email, and they process your information on our behalf: Formspree (forms), Beehiiv and Systeme.io (email and checkout), PayPal (payments), GitHub Pages and Netlify (hosting), and AI tools that help us draft and translate. Some of them store data outside your country.</p>
 <h2>How long we keep it</h2>
 <p>We keep your email address until you unsubscribe or ask us to delete it. We keep purchase records for as long as tax law requires. We delete mediation requests once the matter is closed, unless you ask us to keep them.</p>
 <h2>Your rights</h2>
@@ -912,18 +923,14 @@ privacy = """
 terms = """
 <p>These terms apply when you use ummahbrief.com or buy from The Ummah Brief.</p>
 <h2>What we sell</h2>
-<p>We sell digital educational products, including The Rizq Code and the Briefs, and printed family books made to order. Prices are shown in US dollars and are charged once unless a product clearly says it is a subscription.</p>
+<p>We sell digital educational products: the audio Briefs and The Rizq Code. Prices are shown in US dollars and are charged once unless a product clearly says it is a subscription.</p>
 <h2>Delivery</h2>
 <p>Digital products are delivered by email straight after payment. If yours has not arrived within an hour, check your spam folder, then email <a href="mailto:salaam@ummahbrief.com">salaam@ummahbrief.com</a>.</p>
 <h2>Refunds</h2>
 <p>The Rizq Code has a 30-day money-back guarantee. Email <a href="mailto:salaam@ummahbrief.com">salaam@ummahbrief.com</a> within 30 days of purchase and we will refund you in full to your original payment method. You do not need to give a reason.</p>
-<p>Briefs can be refunded within 14 days of purchase in the same way.</p>
-<h2>The Rizq Circle (subscription)</h2>
-<p>The Rizq Circle is a subscription, billed through PayPal every month or every year until you cancel. You can cancel at any time from your PayPal account or by emailing us, and you keep access until the end of the period you have paid for. If the Circle is not for you, email us within 14 days of your first payment and we will refund it in full. Later payments are not refunded, but you can cancel before the next one. Briefs are available to members for as long as they stay members. The Rizq Code included with a yearly membership is yours to keep.</p>
+<p>Audio Briefs can be refunded within 14 days of purchase in the same way.</p>
 <h2>The Ramadan Money Pack</h2>
-<p>The Ramadan Money Pack is a one-off purchase that bundles products we also sell separately. It includes The Rizq Code, so it carries The Rizq Code's 30-day money-back guarantee. The free first month of The Rizq Circle that comes with it is optional: you choose whether to start it, and if you do, the Circle's own terms apply from the second month.</p>
-<h2>The family book</h2>
-<p>The family book is made to order from your family's own recordings. You can cancel for a full refund at any time before you approve the book for printing. After that it is printed for you alone, so it can't be returned, but if it arrives damaged or with a printing fault we will replace it. Your family checks the translation and the facts, and you approve the final book. The storyteller owns their stories and recordings. We keep the voice pages online for at least five years, and we send you every recording to keep. We may decline a story that could harm or expose someone.</p>
+<p>The Ramadan Money Pack is a one-off purchase, sold before and during Ramadan. It includes The Rizq Code, so it carries The Rizq Code's 30-day money-back guarantee.</p>
 <h2>Partners (affiliates)</h2>
 <p>Partners are individual online creators who recommend our products for a commission. Every partner must say clearly that they earn from the link, make no promise of income or results, and give no religious rulings. Commissions are paid after the refund period ends. We may end a partnership that breaks these rules.</p>
 <h2>Education, not advice</h2>
@@ -941,7 +948,7 @@ for slug, ttl, body in [("privacy", "Privacy notice", privacy), ("terms", "Terms
     page = head("../", ttl + " | The Ummah Brief", ttl + " for The Ummah Brief.", "https://ummahbrief.com/%s/" % slug, doc_css)
     page += "\n<!-- DRAFT written November 2026. Read it, correct anything that is not true of how you operate, and have it checked before relying on it. -->\n"
     page += nav("../", "")
-    page += '<main><div class="wrap"><h1>%s</h1><p class="small">Last updated 24 December 2026</p>%s</div></main>\n' % (ttl, body)
+    page += '<main><div class="wrap"><h1>%s</h1><p class="small">Last updated 29 December 2026</p>%s</div></main>\n' % (ttl, body)
     page += footer("../")
     page += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
     write("%s/index.html" % slug, page)
@@ -994,7 +1001,7 @@ g += """
       <h1>Where did it go?</h1>
       <p class="lede">You earn halal, and by the end of the month nothing is left. This free guide shows the five places it disappears, and how to find yours in 15 minutes.</p>
       %(form1)s
-      <p class="small">Free. You will also get our weekly email on the Muslim world every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
+      <p class="small">Free. You will also get The Ummah Brief, our free email, every Friday and every morning of Ramadan, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
     </div>
     <img class="pdf" src="cover.png" alt="Cover of the guide: Where did it go?" width="437" height="620">
   </div>
@@ -1196,7 +1203,7 @@ rc += """
           <button class="btn btn-act" type="submit">Show my plan</button>
         <label class="tick"><input type="checkbox" name="notify" value='""" + TICK_OFFER + """'><span>Tell me when """ + TICK_OFFER + """ is out.</span></label>
         </form>
-        <p class="small" style="margin:12px 0 0">Free. You will also get our weekly email on the Muslim world every Friday, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
+        <p class="small" style="margin:12px 0 0">Free. You will also get The Ummah Brief, our free email, every Friday and every morning of Ramadan, and you can unsubscribe anytime. See our <a href="../privacy/">privacy notice</a>.</p>
       </div>
 
       <div class="plan" id="plan">
@@ -1454,7 +1461,7 @@ gr += """
 <header class="hero navy" id="top">
   <div class="wrap">
     <h1>From the ground.</h1>
-    <p class="lede">The news says what happened. You can say what it is like. Every Friday we share one report from a Muslim somewhere in the world, in their own words.</p>
+    <p class="lede">The news says what happened. You can say what it is like. In the Friday email we share reports from a Muslim somewhere in the world, in their own words.</p>
   </div>
 </header>
 
@@ -2005,12 +2012,11 @@ INSIDE = [
     ("#1D3FCB", "#FFFFFF", "Framework", "رزق", "The Rizq Code", "The complete halal wealth framework: 60 pages, with the Audit Checklist, the Pathway Workbook and the 30-Day Action Plan.", True),
     ("#C92F3A", "#FFFFFF", "Brief 01", "ربا", "Riba Exit", "The Riba Exit Brief: about 18 minutes of audio with a clear order of steps for leaving interest-bearing debt, and its action sheet.", False),
     ("#EDE3D1", "#0E1630", "Planner", "زاد", "Ramadan Money Planner", "Thirty days on one page each: your zakat questions, a sadaqah plan for the last ten nights, iftar spending and an Eid budget.", False),
-    ("#0A5640", "#FFFFFF", "1 month", "حلقة", "The Rizq Circle", "Your first month of the membership, free, when it opens after Eid on 22 March. Month 1 is the freeze. Stay for $9 a month, or stop. Your choice.", True),
 ]
 inside_html = "".join('<div><div class="sleeve" style="--c:%s;--t:%s" aria-hidden="true"><span class="no">%s</span><span class="ar" lang="ar"%s>%s</span><span class="ti">%s</span></div><h3>%s</h3><p>%s</p></div>' % (c, t, no, ' style="color:#FFD84D"' if y else '', ar, ti, ti if ti != "Riba Exit" else "The Riba Exit Brief", d) for c, t, no, ar, ti, d, y in INSIDE)
 
 rp = head("../", "The Ramadan Money Pack | The Ummah Brief",
-          "Enter Ramadan with your money in order: The Rizq Code, the Riba Exit Brief, the Ramadan Money Planner and a free month of The Rizq Circle. $49.",
+          "Enter Ramadan with your money in order: The Rizq Code, with the Riba Exit Brief and the Ramadan Money Planner included. $39.",
           "https://ummahbrief.com/ramadan/", rp_css)
 rp += """
 <!-- EDIT POINT: paste the Systeme checkout link for the pack into RAMADAN_PACK_URL at the bottom of this page.
@@ -2025,13 +2031,12 @@ rp += """
       <h1>Ramadan, with a plan.</h1>
       <p class="lede">The Ramadan Money Pack puts your money in order before the month begins: your zakat worked out, your sadaqah planned, your riba on its way out, and an Eid budget decided before Eid.</p>
       <a class="btn btn-act js-join" href="#join">Join the waiting list</a>
-      <p class="small" style="margin-top:14px">$49 once. Opens Monday 25 January, two weeks before Ramadan, insha'Allah.</p>
+      <p class="small" style="margin-top:14px">$39 once. Opens Monday 25 January, two weeks before Ramadan, insha'Allah.</p>
     </div>
     <div class="fan" aria-hidden="true">
       <div class="sleeve s1" style="--c:#C92F3A;--t:#FFFFFF"><span class="no">Brief 01</span><span class="ar" lang="ar">ربا</span><span class="ti">Riba Exit</span></div>
       <div class="sleeve s2" style="--c:#EDE3D1;--t:#0E1630"><span class="no">Planner</span><span class="ar" lang="ar">زاد</span><span class="ti">Ramadan Money Planner</span></div>
       <div class="sleeve s3" style="--c:#1D3FCB;--t:#FFFFFF"><span class="no">Framework</span><span class="ar" lang="ar" style="color:#FFD84D">رزق</span><span class="ti">The Rizq Code</span></div>
-      <div class="sleeve s4" style="--c:#0A5640;--t:#FFFFFF"><span class="no">1 month</span><span class="ar" lang="ar" style="color:#FFD84D">حلقة</span><span class="ti">The Rizq Circle</span></div>
     </div>
   </div>
 </header>
@@ -2052,7 +2057,7 @@ rp += """
       <li><b>Days 1 to 10</b><span>Choose your zakat date and list what you own. Take your questions to a scholar you trust.</span></li>
       <li><b>Days 11 to 20</b><span>Work out your zakat and plan your sadaqah, including the last ten nights.</span></li>
       <li><b>The last ten nights</b><span>Give as you planned. Decide your Eid budget before Eid arrives.</span></li>
-      <li><b>After Eid</b><span>Start The Rizq Code's 30-Day Action Plan, with the Circle beside you if you stay.</span></li>
+      <li><b>After Eid</b><span>Start The Rizq Code's 30-Day Action Plan.</span></li>
     </ul>
   </div>
 </section>
@@ -2061,8 +2066,8 @@ rp += """
   <div class="wrap">
     <h2>The Ramadan Money Pack.</h2>
     <div class="pack-buy">
-      <div class="amt">$49</div>
-      <p style="color:var(--slate);margin:10px 0 18px">The Rizq Code, the Riba Exit Brief, the Ramadan Money Planner and a free first month of The Rizq Circle, from 22 March. The Rizq Code alone is $39.</p>
+      <div class="amt">$39</div>
+      <p style="color:var(--slate);margin:10px 0 18px">The Rizq Code, with the Riba Exit Brief and the Ramadan Money Planner included. Bought one by one, they come to $55.</p>
       <a class="btn btn-act btn-block js-buy" href="#join">Get the pack</a>
       <p class="small" style="margin-top:12px;color:var(--slate)">Paid securely through PayPal. 30-day money-back guarantee. Available until Eid al-Fitr.</p>
     </div>
@@ -2073,8 +2078,7 @@ rp += """
   <div class="wrap">
     <h2>Questions.</h2>
     <div class="faq">
-      <details><summary>I already have The Rizq Code or a Brief.</summary><p>Then you may not need the pack. Brief buyers can get The Rizq Code for $27 and their first Circle month free, from the email that came with the Brief.</p></details>
-      <details><summary>Do I have to stay in the Circle?</summary><p>No. The first month is free and optional. If you start it and do not want to continue, cancel before the second month and you pay nothing more.</p></details>
+      <details><summary>I already have The Rizq Code or a Brief.</summary><p>Then you may not need the pack. Brief buyers can get The Rizq Code for $27, from the email that came with the Brief.</p></details>
       <details><summary>Will it tell me exactly how much zakat I owe?</summary><p>It walks you through the questions and the sums. Where scholars differ, such as on pensions, shares or the nisab, it tells you to ask a scholar you trust. It is general education, not a fatwa.</p></details>
       <details><summary>Is there a printed planner?</summary><p>The planner in the pack is a PDF you can print or fill in on screen. A printed edition is planned for Amazon. The Library page has the link as soon as it is out.</p></details>
     </div>
@@ -2107,9 +2111,9 @@ var RAMADAN_PACK_URL = '';
 (function () {
   if (!RAMADAN_PACK_URL) return;
   document.querySelectorAll('.js-buy').forEach(function (a) { a.href = RAMADAN_PACK_URL; });
-  document.querySelectorAll('.js-join').forEach(function (a) { a.href = '#buy'; a.textContent = a.classList.contains('btn-sm') ? 'Get the pack' : 'Get the pack for $49'; });
+  document.querySelectorAll('.js-join').forEach(function (a) { a.href = '#buy'; a.textContent = a.classList.contains('btn-sm') ? 'Get the pack' : 'Get the pack for $39'; });
   var j = document.getElementById('join'); if (j) j.style.display = 'none';
-  document.querySelectorAll('.hero .small').forEach(function (p) { p.textContent = '$49 once. Available until Eid al-Fitr.'; });
+  document.querySelectorAll('.hero .small').forEach(function (p) { p.textContent = '$39 once. Available until Eid al-Fitr.'; });
 })();
 """ + FORM_JS + "</script>\n</body>\n</html>\n"
 # the fan styles live in home_css; reuse them here
@@ -2284,3 +2288,198 @@ if LIBRARY_ON:
 """)
 
 print("pages written")
+
+
+# ───────────────────────── THE 30 MORNINGS (sign-up page) ─────────────────────────
+tm_css = MORNING_CSS + """
+.hero { padding: 54px 0 72px; }
+.hero h1 { font-size: clamp(48px, 11.5vw, 116px); line-height: 0.92; letter-spacing: -0.05em; max-width: 8em; }
+.hero .lede { margin: 26px 0 30px; max-width: 31em; }
+.hero .small { margin-top: 16px; }
+.letter { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: 34px; max-width: 720px; margin-top: 30px; }
+.letter h3 { font-size: clamp(27px, 5vw, 38px); letter-spacing: -0.035em; line-height: 1.04; margin-bottom: 16px; }
+.letter p { margin-bottom: 16px; }
+.letter h4 { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; margin: 24px 0 5px; }
+.letter .from { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--slate); }
+.parts { border-top: 3px solid var(--ink); margin-top: 32px; max-width: 860px; }
+.parts div { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.parts dt { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; line-height: 1.05; }
+.parts dd { color: var(--slate); }
+@media (max-width: 700px) { .parts div { grid-template-columns: 1fr; gap: 6px; } .letter { padding: 24px 20px; } }
+"""
+tm = head("../", "Thirty mornings, one ummah | A free Ramadan email", "A free email every morning of Ramadan, from a different place in the ummah each day: a short story, one dua and one question for your table at iftar.",
+          "https://ummahbrief.com/30-mornings/", tm_css)
+tm += nav("../", '<a class="btn btn-act btn-sm" href="#join">Join free</a>')
+tm += """
+<header class="hero navy" id="top">
+  <div class="wrap">
+    <h1>Thirty mornings. One ummah.</h1>
+    <p class="lede">Every morning of Ramadan, one short email takes you somewhere else in the ummah. Read it after Fajr. Talk about it at iftar. Free, for you and everyone at your table.</p>
+    %(top)s
+    <p class="small">Starts on the first day of Ramadan, expected around 8 February 2027. The Friday email comes until then.</p>
+  </div>
+</header>
+
+<section class="white">
+  <div class="wrap">
+    <h2>Where we are going.</h2>
+    <p class="lede">From the night the moon is sighted to the last fast. The places may change as people write in to share their own.</p>
+    %(grid)s
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What a morning looks like.</h2>
+    <div class="letter">
+      <p class="from">Morning 1, Cape Town</p>
+      <h3>The people who wait for the moon</h3>
+      <p>On the 29th evening of the month, families in Cape Town pack flasks and blankets and drive to the sea.</p>
+      <p>At Three Anchor Bay they stand facing west with the maan kykers, the moon watchers. There is about half an hour between the sun going down and the moon following it. Somewhere in that half hour, Ramadan begins, or it does not.</p>
+      <h4>At your table tonight</h4>
+      <p>Who taught you to look for the moon? If nobody did, who will you take outside to look for the next one?</p>
+      <h4>One small thing</h4>
+      <p style="margin-bottom:0">Before you sleep, step outside and find the moon with someone younger than you.</p>
+    </div>
+    <dl class="parts">
+      <div><dt>One place</dt><dd>What it looks, sounds and tastes like there. Checked, with sources.</dd></div>
+      <div><dt>One dua</dt><dd>In Arabic and in English, with where it comes from. Checked by a scholar.</dd></div>
+      <div><dt>One question</dt><dd>For your table at iftar. Children can answer it too.</dd></div>
+      <div><dt>One small thing</dt><dd>Something you can do that day, in a few minutes.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <h2>Is your morning one of the thirty?</h2>
+    <p class="lede">We are looking for people who will tell us what Ramadan is like where they live. A few honest lines are enough, in any language.</p>
+    <p style="margin-top:26px"><a class="btn btn-line" href="voices/">Share your morning</a></p>
+  </div>
+</section>
+
+<section class="navy" id="join">
+  <div class="wrap">
+    <h2>Come and sit with us.</h2>
+    <p class="lede" style="margin-bottom:26px">Free, and nothing to buy to take part.</p>
+    %(end)s
+    <p class="small" style="margin-top:14px">Unsubscribe anytime. Here is our <a href="../privacy/">privacy notice</a>.</p>
+  </div>
+</section>
+""" % {"top": news_form("../", "mornings-top"), "end": news_form("../", "mornings-end"), "grid": morning_grid()}
+tm += footer("../")
+tm += '<div class="sticky" id="sticky"><a class="btn btn-act btn-block" href="#join">Join free</a></div>\n<script>%s%s</script>\n</body>\n</html>\n' % (sticky_js("#join"), FORM_JS)
+write("30-mornings/index.html", tm)
+
+# ───────────────────────── WELCOME (after signing up: the ask to invite) ─────────────────────────
+INVITE = "Assalamu alaikum. I joined a free Ramadan email that visits a different part of the ummah every morning: a short story, a dua and a question for iftar. Join me? https://ummahbrief.com/30-mornings/"
+import urllib.parse
+we_css = """
+.hero { padding: 56px 0 70px; }
+.hero h1 { font-size: clamp(48px, 12vw, 112px); line-height: 0.92; letter-spacing: -0.05em; }
+.hero .lede { margin: 24px 0 0; max-width: 30em; }
+.msg { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: 22px 24px; max-width: 640px; margin: 28px 0 20px; font-size: 19px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) { .acts .btn { width: 100%; } }
+footer { padding-bottom: 46px; }
+"""
+we = head("../../", "You are in | The Ummah Brief", "Welcome to The Ummah Brief.", "https://ummahbrief.com/30-mornings/welcome/", we_css).replace('<meta name="color-scheme" content="light">', '<meta name="color-scheme" content="light">\n<meta name="robots" content="noindex">')
+we += nav("../../", "")
+we += """
+<header class="hero navy" id="top">
+  <div class="wrap">
+    <h1>You are in.</h1>
+    <p class="lede">JazakAllahu khayran. Your next email comes on Friday, and every morning once Ramadan begins. If you can't find it, look in your spam or promotions folder and move it to your inbox.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Who would you like beside you?</h2>
+    <p class="lede">Thirty mornings are better with company. Send this to one person you will share an iftar with, near or far.</p>
+    <p class="msg" id="msg">%(invite)s</p>
+    <div class="acts">
+      <a class="btn btn-act" href="https://wa.me/?text=%(enc)s" rel="noopener">Send on WhatsApp</a>
+      <button class="btn btn-line" type="button" id="copy">Copy the message</button>
+    </div>
+    %(ref)s
+  </div>
+</section>
+%(journal)s
+<section class="white">
+  <div class="wrap">
+    <h2>One of the thirty could be yours.</h2>
+    <p class="lede">Tell us what Ramadan is like where you live. A few honest lines are enough.</p>
+    <p style="margin-top:26px"><a class="btn btn-line" href="../voices/">Share your morning</a></p>
+  </div>
+</section>
+""" % {"invite": INVITE, "enc": urllib.parse.quote(INVITE),
+       "ref": '<p style="margin-top:22px"><a class="link" href="%s">Get your own invitation link and see your gifts</a></p>' % REFERRAL_URL if REFERRAL_URL else "",
+       "journal": """
+<section class="navy"><div class="wrap"><h2>For the children at your table.</h2><p class="lede">My Ramadan Giving Journal: one page a day to draw, colour and give. For ages 6 to 10. Print it at home, free.</p><p style="margin-top:26px"><a class="btn btn-act" href="%s">Open the journal</a></p></div></section>
+""" % JOURNAL_URL if JOURNAL_URL else ""}
+we += footer("../../")
+we += """<script>%s
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, text = document.getElementById('msg').textContent;
+  function done(ok) { b.textContent = ok ? 'Copied' : 'Press and hold the message to copy'; setTimeout(function () { b.textContent = 'Copy the message'; }, 3000); }
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } else { done(false); }
+});
+</script>
+</body>
+</html>
+""" % FORM_JS
+write("30-mornings/welcome/index.html", we)
+
+# ───────────────────────── SHARE YOUR MORNING (voices) ─────────────────────────
+vo = head("../../", "Share your morning | The Ummah Brief", "Tell us what Ramadan is like where you live. We are choosing thirty places for thirty mornings.",
+          "https://ummahbrief.com/30-mornings/voices/", lg_css)
+vo += "\n<!-- Arrives in Formspree labelled '30 mornings voice'. Check every one, and get the person's yes on the final words, before it is used. -->\n"
+vo += nav("../../", '<a class="btn btn-act btn-sm" href="#send">Share</a>')
+vo += """
+<header class="hero navy" id="top">
+  <div class="wrap">
+    <h1>Share your morning.</h1>
+    <p class="lede">What is Ramadan like where you live? Tell us in a few lines, and Muslims in other countries may read it before their fast begins.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How it works.</h2>
+    <ol class="how">
+      <li><div><b>You answer three small questions</b><span>In any language. It does not need to be well written. It needs to be true.</span></div></li>
+      <li><div><b>We write back</b><span>You see the final words first. Nothing goes out until you say yes.</span></div></li>
+      <li><div><b>Your place becomes a morning</b><span>With the name you choose. We send you the date, so you can share it with the people in it.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="white" id="send">
+  <div class="wrap">
+    <h2>Tell us.</h2>
+    <p class="lede">If writing to us could put you or anyone else in danger, please do not send it.</p>
+    <div class="form-card">
+      <form data-ok="#voOk" action="https://formspree.io/f/xnjyanyb" method="POST">
+        <input type="hidden" name="source" value="30 mornings voice">
+        <div class="field"><label for="v-hear">What would I hear, smell or see in your street just before iftar?</label><textarea id="v-hear" name="street" required></textarea></div>
+        <div class="field"><label for="v-table">What is on your table, and who taught you to make it?</label><textarea id="v-table" name="table"></textarea></div>
+        <div class="field"><label for="v-moment">Tell us about one small Ramadan moment you still think about.</label><textarea id="v-moment" name="moment" required></textarea></div>
+        <div class="two">
+          <div class="field"><label for="v-name">The name we should use</label><p class="tip">A first name or a made-up one.</p><input id="v-name" type="text" name="publish_name" autocomplete="off" required></div>
+          <div class="field"><label for="v-place">City and country</label><p class="tip">Leave out your street.</p><input id="v-place" type="text" name="place" required></div>
+        </div>
+        <div class="field"><label for="v-email">Your email address</label><p class="tip">So we can show you the final words. It is never published.</p><input id="v-email" type="email" name="email" autocomplete="email" required></div>
+        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>You may share the words I approve in the email, on the website and on Instagram, with only the name I chose and my place.</span></label>
+        <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 or older, and I have not included details that could identify or endanger anyone.</span></label>
+        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my morning</button>
+        <p class="small" style="margin-top:14px">We cannot use every one, but we read every one. See our <a href="../../privacy/">privacy notice</a>.</p>
+      </form>
+      <div class="ok" id="voOk" role="status">We have it. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
+    </div>
+  </div>
+</section>
+"""
+vo += footer("../../")
+vo += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
+write("30-mornings/voices/index.html", vo)
