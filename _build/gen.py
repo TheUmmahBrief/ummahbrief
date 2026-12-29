@@ -1456,7 +1456,7 @@ gr = head("../", "Tell the ummah: send us news from where you are | The Ummah Br
           "Send news from your country, good or hard. We check it, show you the final words, and share it with Muslims around the world on Friday.",
           "https://ummahbrief.com/ground/", lg_css)
 gr += "\n<!-- Reports arrive in Formspree labelled 'From the ground'. Check every one before it is published. -->\n"
-gr += nav("../", '<a class="btn btn-act btn-sm" href="#send">Send news</a>')
+gr += nav("../", '<a class="btn btn-act btn-sm" href="#send">Send</a>')
 gr += """
 <header class="hero navy" id="top">
   <div class="wrap">
@@ -1497,7 +1497,7 @@ gr += """
           <div class="field"><label for="g-country">Country</label><p class="tip">Leave out your town and street.</p><input id="g-country" type="text" name="country" autocomplete="country-name" required></div>
         </div>
         <div class="field"><label for="g-what">What is happening where you are?</label><textarea id="g-what" name="report" required></textarea></div>
-        <div class="field"><label for="g-link">A link, if there is one (optional)</label><input id="g-link" type="url" name="link" inputmode="url" placeholder="https://"></div>
+        <div class="field"><label for="g-link">A link, if there is one (optional)</label><input id="g-link" type="text" name="link" inputmode="url" placeholder="https://"></div>
         <div class="field"><label for="g-seen">How do you know?</label><select id="g-seen" name="how_known" required><option value="">Choose</option><option>I live it or saw it myself</option><option>Family or friends told me</option><option>I read or heard about it</option></select></div>
         <div class="field"><label for="g-wish">What do you wish other Muslims knew? (optional)</label><input id="g-wish" type="text" name="wish"></div>
         <label class="check"><input type="checkbox" name="correspondent" value="yes"><span>I would like to write to you regularly from my country. (Optional)</span></label>
