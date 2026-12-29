@@ -207,7 +207,7 @@ def footer(root):
   <div class="foot">
     <a class="wordmark" href="%(home)s"><img class="mark" src="%(r)sbrand/logo-96.png" alt="" width="32" height="32">The Ummah Brief</a>
     <div class="foot-links">
-      <a href="%(r)s#newsletter">Newsletter</a><a href="%(r)s30-mornings/">The 30 mornings</a><a href="%(r)s30-mornings/voices/">Share your morning</a><a href="%(r)sground/">Report from the ground</a><a href="%(r)s#briefs">Audio Briefs</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a>%(pack)s%(parked)s%(lib)s%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
+      <a href="%(r)s#newsletter">Newsletter</a><a href="%(r)s30-mornings/">The 30 mornings</a><a href="%(r)s30-mornings/voices/">Share your morning</a><a href="%(r)sground/">Send us news</a><a href="%(r)s#briefs">Audio Briefs</a><a href="%(r)srizq-code/">The Rizq Code</a><a href="%(r)sguide/">Free guide</a><a href="%(r)sriba-check/">Riba Check</a><a href="%(r)sledger/">The Ledger</a><a href="%(r)smediation/">Mediation</a><a href="https://instagram.com/the_ummah_brief" rel="noopener">Instagram</a>%(pack)s%(parked)s%(lib)s%(spon)s<a href="mailto:salaam@ummahbrief.com">Contact</a><a href="%(r)sprivacy/">Privacy</a><a href="%(r)sterms/">Terms and refunds</a>
     </div>
   </div>
   <div class="legal"><p>One Ummah. One Pulse. One Purpose.</p><p>&copy; 2027 The Ummah Brief. Everything here is general education. It is not personal financial advice, not therapy and not a fatwa.</p></div>
@@ -541,7 +541,7 @@ home += """
       <li><b>Wealth</b><span>Halal provision, and a way out of riba.</span><a class="link" href="guide/">The free guide</a></li>
       <li><b>Home</b><span>Marriage, children, parents and the ties that need mending.</span><a class="link" href="#briefs">The audio Briefs</a></li>
       <li><b>Heart</b><span>Anger, worry, grief and the tongue: the struggles nobody sees.</span><a class="link" href="#briefs">The audio Briefs</a></li>
-      <li><b>The ummah</b><span>How Muslims live around the world. Every Friday, always free.</span><a class="link" href="#newsletter">Join</a></li>
+      <li><b>The ummah</b><span>News and life from Muslims around the world, often from the people living it.</span><a class="link" href="ground/">Send us news</a></li>
       <li><b>Unity</b><span>Free mediation for families, businesses and communities in dispute.</span><a class="link" href="mediation/">Request mediation</a></li>
     </ul>
   </div>
@@ -898,7 +898,7 @@ privacy = """
 <li><strong>The Riba Check:</strong> the debt figures you type are worked out inside your own browser. They are never sent to us or stored. Only your email address is sent, if you choose to enter it.</li>
 <li><strong>A note on your device:</strong> when you sign up, your browser remembers one setting saying so, so the Riba Check does not ask for your email again. It holds no name, email or figures, and you can clear it by clearing your browser's site data.</li>
 <li><strong>The Ledger:</strong> the story you submit and your email address. Stories are only ever published with identifying details removed.</li>
-<li><strong>From the ground:</strong> your report, your email address and country, and the name you choose. We publish only the report, that name and the country, and only after you have seen the final words. We delete reports we do not use within six months.</li>
+<li><strong>News you send us:</strong> your report, your email address and country, and the name you choose. We publish only the report, that name and the country, and only after you have seen the final words. We delete reports we do not use within six months.</li>
 <li><strong>Your morning (the 30 mornings):</strong> what you tell us, your email address, your city and country, and the name you choose. We publish only the words you approve, that name and the place. We delete what we do not use within six months.</li>
 <li><strong>Messages:</strong> whatever you send us by email or WhatsApp.</li>
 </ul>
@@ -1452,16 +1452,16 @@ lg += "<script>%s</script>\n</body>\n</html>\n" % FORM_JS
 write("ledger/index.html", lg)
 
 # ───────────────────────── FROM THE GROUND (reader reports for the Friday email) ─────────────────────────
-gr = head("../", "From the ground: tell us about Muslim life where you are | The Ummah Brief",
-          "Every Friday we share one short report from a Muslim somewhere in the world, in their own words. Tell us what life is like where you live.",
+gr = head("../", "Tell the ummah: send us news from where you are | The Ummah Brief",
+          "Send news from your country, good or hard. We check it, show you the final words, and share it with Muslims around the world on Friday.",
           "https://ummahbrief.com/ground/", lg_css)
 gr += "\n<!-- Reports arrive in Formspree labelled 'From the ground'. Check every one before it is published. -->\n"
-gr += nav("../", '<a class="btn btn-act btn-sm" href="#send">Report</a>')
+gr += nav("../", '<a class="btn btn-act btn-sm" href="#send">Send news</a>')
 gr += """
 <header class="hero navy" id="top">
   <div class="wrap">
-    <h1>From the ground.</h1>
-    <p class="lede">The news says what happened. You can say what it is like. In the Friday email we share reports from a Muslim somewhere in the world, in their own words.</p>
+    <h1>What should the ummah know?</h1>
+    <p class="lede">You see things where you live that never reach the news. Send them here. We check them, and on Friday Muslims in other countries read them.</p>
   </div>
 </header>
 
@@ -1469,17 +1469,25 @@ gr += """
   <div class="wrap">
     <h2>How it works.</h2>
     <ol class="how">
-      <li><div><b>You tell us about life where you are</b><span>Good news counts too. A few honest lines are enough, in any language.</span></div></li>
+      <li><div><b>You tell us what is happening</b><span>Something good, something hard, or a link you think more of us should see. A few honest lines are enough, in any language.</span></div></li>
       <li><div><b>We check it and write back</b><span>We may shorten it. You see the final words before anyone else does.</span></div></li>
       <li><div><b>We share it on a Friday</b><span>With the name you choose and your country. Nothing else about you.</span></div></li>
     </ol>
   </div>
 </section>
 
+<section class="navy" id="network">
+  <div class="wrap">
+    <h2>Be the one who tells us about your country.</h2>
+    <p class="lede">We are looking for one trusted reader in every country. Once a month, you send a few lines on what life is like there, and sometimes we ask you whether a story is true. You do not need to be a journalist. You need to be honest and careful.</p>
+    <p class="small" style="margin-top:18px">It is voluntary, and you can stop whenever you like. We use only the name you choose. Tick the box in the form if this could be you.</p>
+  </div>
+</section>
+
 <section class="white" id="send">
   <div class="wrap">
-    <h2>Send your report.</h2>
-    <p class="lede">Your safety comes first. If writing to us could put you or anyone else in danger, please do not send it.</p>
+    <h2>Send it to us.</h2>
+    <p class="lede">Your safety comes first. This is an ordinary web form, not a secret one. If writing to us could put you or anyone else in danger, please do not send it.</p>
     <div class="form-card">
       <form data-ok="#grOk" action="https://formspree.io/f/xnjyanyb" method="POST">
         <input type="hidden" name="source" value="From the ground">
@@ -1489,14 +1497,16 @@ gr += """
           <div class="field"><label for="g-country">Country</label><p class="tip">Leave out your town and street.</p><input id="g-country" type="text" name="country" autocomplete="country-name" required></div>
         </div>
         <div class="field"><label for="g-what">What is happening where you are?</label><textarea id="g-what" name="report" required></textarea></div>
+        <div class="field"><label for="g-link">A link, if there is one (optional)</label><input id="g-link" type="url" name="link" inputmode="url" placeholder="https://"></div>
         <div class="field"><label for="g-seen">How do you know?</label><select id="g-seen" name="how_known" required><option value="">Choose</option><option>I live it or saw it myself</option><option>Family or friends told me</option><option>I read or heard about it</option></select></div>
         <div class="field"><label for="g-wish">What do you wish other Muslims knew? (optional)</label><input id="g-wish" type="text" name="wish"></div>
-        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>You may share this in the Friday email and on Instagram, with only the name I chose and my country.</span></label>
+        <label class="check"><input type="checkbox" name="correspondent" value="yes"><span>I would like to write to you regularly from my country. (Optional)</span></label>
+        <label class="check"><input type="checkbox" name="consent_publish" value="yes" required><span>Once I have agreed the final words, you may share them in the email and on Instagram, with only the name I chose and my country.</span></label>
         <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 or older, and I have not included details that could identify or endanger anyone.</span></label>
-        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my report</button>
+        <button type="submit" class="btn btn-act btn-block" style="margin-top:8px">Send my news</button>
         <p class="small" style="margin-top:14px">We cannot use every report, and we cannot arrange help or money. If you are in danger, contact local emergency services or an aid organisation near you. See our <a href="../privacy/">privacy notice</a>.</p>
       </form>
-      <div class="ok" id="grOk" role="status">Your report has been received. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
+      <div class="ok" id="grOk" role="status">We have it. JazakAllahu khayran. If we choose it, we will write to you before anything is shared.</div>
     </div>
   </div>
 </section>
