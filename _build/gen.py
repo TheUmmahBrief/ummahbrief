@@ -407,7 +407,7 @@ home_css = """
 .fan .sleeve .ar { font-size: clamp(32px, 3.6vw, 48px); top: 32px; right: 12px; }
 .fan .s1 { left: 0; top: 0; transform: rotate(-5deg); }
 .fan .s2 { left: 52%; top: 3%; transform: rotate(4deg); }
-.fan .s3 { left: 1%; top: 51%; transform: rotate(3deg); }
+.fan .s3 { left: 26%; top: 51%; transform: rotate(3deg); }
 .fan .s4 { left: 53%; top: 52%; transform: rotate(-4deg); }
 .season { font-family: 'Amiri Words', serif; color: #FFD84D; font-size: clamp(64px, 9vw, 110px); line-height: 1.1; direction: rtl; display: block; margin-bottom: 6px; }
 .rmd ul { list-style: none; margin: 22px 0 26px; }
@@ -2043,7 +2043,7 @@ rp += """
 
 <section>
   <div class="wrap">
-    <h2>Four things, one price.</h2>
+    <h2>Three things, one price.</h2>
     <p class="lede">Each of these is sold on its own. For Ramadan, they come together.</p>
     <div class="inside">""" + inside_html + """</div>
   </div>
@@ -2124,7 +2124,7 @@ rp = rp.replace("</style>", """
 .fan .sleeve .ar { font-size: clamp(32px, 3.6vw, 48px); top: 32px; right: 12px; }
 .fan .s1 { left: 0; top: 0; transform: rotate(-5deg); }
 .fan .s2 { left: 52%; top: 3%; transform: rotate(4deg); }
-.fan .s3 { left: 1%; top: 51%; transform: rotate(3deg); }
+.fan .s3 { left: 26%; top: 51%; transform: rotate(3deg); }
 .fan .s4 { left: 53%; top: 52%; transform: rotate(-4deg); }
 .season { font-family: 'Amiri Words', serif; color: #FFD84D; line-height: 1.1; direction: rtl; display: block; margin-bottom: 4px; }
 @media (max-width: 860px) { .fan { max-width: 340px; order: -1; } }
