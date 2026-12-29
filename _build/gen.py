@@ -5,7 +5,7 @@ SITE = sys.argv[1]
 
 # EDIT POINT: True from early January to Eid al-Fitr. Shows the Ramadan Money Pack in the menu and on the homepage.
 # Version 14: the pack opens Monday 25 January 2027. Turn this on that day, and off at Eid.
-RAMADAN_SEASON = False
+RAMADAN_SEASON = True
 # Version 14: the newsletter and the Briefs come first. These pages are finished but parked, so they are not written
 # and nothing links to them: the family book, Letters first, the Circle and partners. True brings them all back.
 PARKED_ON = False
